@@ -12,6 +12,8 @@ describe('ProjectCardComponent', () => {
     title: 'Test Project',
     subtitle: 'Testing',
     description: 'A project used by the component spec.',
+    problem: 'Test problem',
+    outcome: 'Test outcome',
     quadrant: 'software',
     techStack: ['Angular', 'TypeScript'],
     features: ['Required input coverage'],

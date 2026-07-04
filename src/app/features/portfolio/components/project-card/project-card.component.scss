@@ -36,6 +36,30 @@ h2 {
   line-height: 1.6;
 }
 
+.insights {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.insights div {
+  padding: 16px;
+  background: #f9fafb;
+  border-radius: 8px;
+}
+
+.insights h3 {
+  margin: 0 0 8px;
+  color: #111827;
+  font-size: 0.9rem;
+}
+
+.insights p {
+  margin: 0;
+  color: #4b5563;
+  line-height: 1.55;
+}
+
 .section {
   margin-top: 20px;
 }

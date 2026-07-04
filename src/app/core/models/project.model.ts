@@ -7,6 +7,8 @@ export interface Project {
   title: string;
   subtitle: string;
   description: string;
+  problem: string;
+  outcome: string;
   quadrant: ProjectQuadrant;
   techStack: string[];
   features: string[];
