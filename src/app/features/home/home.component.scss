@@ -1,5 +1,5 @@
 .hero {
-  padding: 64px 0 96px;
+  padding: 64px 0 72px;
 }
 
 .eyebrow {
@@ -10,7 +10,7 @@
 }
 
 h1 {
-  max-width: 820px;
+  max-width: 920px;
   margin: 0;
   color: #111827;
   font-size: clamp(2.4rem, 6vw, 4.75rem);
@@ -18,7 +18,7 @@ h1 {
 }
 
 .intro {
-  max-width: 680px;
+  max-width: 720px;
   margin: 24px 0 0;
   color: #4b5563;
   font-size: 1.2rem;
@@ -48,4 +48,38 @@ h1 {
 .actions a.secondary {
   color: #111827;
   background: #ffffff;
+}
+
+.highlights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 16px;
+  padding-bottom: 80px;
+}
+
+article {
+  padding: 24px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+article h2 {
+  margin: 0;
+  color: #111827;
+  font-size: 1.15rem;
+}
+
+article p {
+  margin: 12px 0 0;
+  color: #4b5563;
+  line-height: 1.6;
+}
+
+article a {
+  display: inline-flex;
+  margin-top: 20px;
+  color: #2563eb;
+  font-weight: 700;
+  text-decoration: none;
 }

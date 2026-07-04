@@ -23,4 +23,15 @@ describe('HomeComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('should render the main highlights', () => {
+  const compiled = fixture.nativeElement as HTMLElement;
+  const cards = compiled.querySelectorAll('.highlights article');
+
+  expect(cards.length).toBe(3);
+  expect(compiled.textContent).toContain('Parcours hybride');
+  expect(compiled.textContent).toContain('Matrice de compétences');
+  expect(compiled.textContent).toContain('Projets-cadres');
+});
+
 });
