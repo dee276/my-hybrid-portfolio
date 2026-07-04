@@ -1,25 +1,51 @@
 <section class="about">
   <p class="eyebrow">Parcours</p>
 
-  <h1>Du signal physique au système logiciel.</h1>
+  <h1>Un profil construit entre systèmes physiques, logiciel et données.</h1>
 
-  <div class="content">
+  <div class="intro">
     <p>
-      Mon parcours commence en génie physique, avec l'électronique,
-      l'instrumentation et les systèmes de mesure. Cette base matérielle
-      m'a appris à raisonner avec des contraintes concrètes : signaux,
-      capteurs, précision, fiabilité.
+      Mon parcours part du monde matériel : électronique, instrumentation,
+      signaux physiques et systèmes de mesure. Cette base m'a appris à penser
+      avec des contraintes concrètes.
     </p>
 
     <p>
-      À l'UQAM, j'ai poursuivi cette trajectoire vers les systèmes
-      informatiques et électroniques : programmation, architecture logicielle,
-      bases de données et automatisation.
-    </p>
-
-    <p>
-      Aujourd'hui, mon objectif est de construire des solutions qui relient
-      le monde physique, le logiciel applicatif et les pipelines de données.
+      Je poursuis aujourd'hui cette trajectoire vers le développement logiciel,
+      les bases de données, les pipelines de données et l'automatisation.
     </p>
   </div>
+
+  <div class="timeline">
+    @for (item of timeline; track item.period) {
+      <article>
+        <p class="period">{{ item.period }}</p>
+        <h2>{{ item.title }}</h2>
+        <p>{{ item.description }}</p>
+      </article>
+    }
+  </div>
+
+    <div class="bridge">
+    <p>
+      Ce parcours me permet d'aborder un problème technique à plusieurs niveaux :
+      comprendre ce qui se passe dans le système, structurer une solution logicielle,
+      puis exploiter les données produites.
+    </p>
+  </div>
+
+    <div class="focus">
+    @for (area of focusAreas; track area.title) {
+      <article>
+        <h2>{{ area.title }}</h2>
+        <p>{{ area.description }}</p>
+      </article>
+    }
+  </div>
+
+    <div class="next-step">
+    <p>La meilleure façon de voir ce profil en action : regarder les projets.</p>
+    <a routerLink="/portfolio">Voir les projets</a>
+  </div>
+
 </section>
