@@ -4,7 +4,7 @@
 }
 
 .app-shell {
-  width: min(1120px, calc(100% - 32px));
+  width: min(var(--content-width), calc(100% - var(--page-gutter)));
   margin: 0 auto;
   padding: 48px 0;
 }

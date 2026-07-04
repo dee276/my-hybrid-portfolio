@@ -4,7 +4,7 @@
 
 .eyebrow {
   margin: 0 0 16px;
-  color: #2563eb;
+  color: var(--color-primary);
   font-size: 0.95rem;
   font-weight: 700;
 }
@@ -12,7 +12,7 @@
 h1 {
   max-width: 860px;
   margin: 0;
-  color: #111827;
+  color: var(--color-text);
   font-size: clamp(2rem, 5vw, 3.75rem);
   line-height: 1.05;
 }
@@ -22,7 +22,7 @@ h1 {
   gap: 16px;
   max-width: 760px;
   margin-top: 32px;
-  color: #374151;
+  color: var(--color-text-muted);
   font-size: 1.08rem;
   line-height: 1.8;
 }
@@ -39,26 +39,26 @@ h1 {
 
 article {
   padding: 24px;
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
-  border-radius: 8px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
 }
 
 .period {
   margin: 0 0 8px;
-  color: #2563eb;
+  color: var(--color-primary);
   font-weight: 700;
 }
 
 h2 {
   margin: 0;
-  color: #111827;
+  color: var(--color-text);
   font-size: 1.2rem;
 }
 
 article p:last-child {
   margin: 12px 0 0;
-  color: #4b5563;
+  color: var(--color-text-muted);
   line-height: 1.6;
 }
 
@@ -66,12 +66,12 @@ article p:last-child {
   max-width: 760px;
   margin-top: 40px;
   padding-left: 20px;
-  border-left: 3px solid #2563eb;
+  border-left: 3px solid var(--color-primary);
 }
 
 .bridge p {
   margin: 0;
-  color: #374151;
+  color: var(--color-text-muted);
   font-size: 1.08rem;
   line-height: 1.8;
 }
@@ -84,7 +84,7 @@ article p:last-child {
 }
 
 .focus article {
-  background: #f9fafb;
+  background: var(--color-surface-muted);
 }
 
 .focus h2 {
@@ -93,7 +93,7 @@ article p:last-child {
 
 .focus p {
   margin: 12px 0 0;
-  color: #4b5563;
+  color: var(--color-text-muted);
   line-height: 1.6;
 }
 
@@ -105,13 +105,13 @@ article p:last-child {
   gap: 16px;
   margin-top: 40px;
   padding: 24px;
-  background: #111827;
-  border-radius: 8px;
+  background: var(--color-text);
+  border-radius: var(--radius-card);
 }
 
 .next-step p {
   margin: 0;
-  color: #ffffff;
+  color: var(--color-page);
   font-weight: 700;
 }
 
@@ -120,9 +120,9 @@ article p:last-child {
   align-items: center;
   min-height: 40px;
   padding: 0 14px;
-  color: #111827;
-  background: #ffffff;
-  border-radius: 8px;
+  color: var(--color-text);
+  background: var(--color-page);
+  border-radius: var(--radius-card);
   font-weight: 700;
   text-decoration: none;
 }

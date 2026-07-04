@@ -4,7 +4,7 @@
 
 .eyebrow {
   margin: 0 0 16px;
-  color: #2563eb;
+  color: var(--color-primary);
   font-size: 0.95rem;
   font-weight: 700;
 }
@@ -12,7 +12,7 @@
 h1 {
   max-width: 820px;
   margin: 0;
-  color: #111827;
+  color: var(--color-text);
   font-size: clamp(2rem, 5vw, 3.75rem);
   line-height: 1.05;
 }
@@ -30,34 +30,34 @@ button {
   min-height: 112px;
   padding: 20px;
   text-align: left;
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
-  border-radius: 8px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
   cursor: pointer;
   font: inherit;
 }
 
 button:hover,
 button.active {
-  border-color: #111827;
+  border-color: var(--color-text);
 }
 
 button.active {
-  background: #111827;
+  background: var(--color-text);
 }
 
 button.active .label,
 button.active .title {
-  color: #ffffff;
+  color: var(--color-page);
 }
 
 .label {
-  color: #2563eb;
+  color: var(--color-primary);
   font-weight: 700;
 }
 
 .title {
-  color: #111827;
+  color: var(--color-text);
   font-size: 1.15rem;
   font-weight: 700;
 }
@@ -65,21 +65,21 @@ button.active .title {
 .details {
   margin-top: 24px;
   padding: 24px;
-  background: #f9fafb;
-  border: 1px solid #e5e7eb;
-  border-radius: 8px;
+  background: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
 }
 
 .details h2 {
   margin: 8px 0 0;
-  color: #111827;
+  color: var(--color-text);
   font-size: 1.5rem;
 }
 
 .details p {
   max-width: 720px;
   margin: 16px 0 0;
-  color: #4b5563;
+  color: var(--color-text-muted);
   line-height: 1.7;
 }
 
@@ -94,9 +94,9 @@ button.active .title {
 
 .details li {
   padding: 6px 10px;
-  color: #374151;
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
+  color: var(--color-text-muted);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: 999px;
   font-size: 0.9rem;
 }
