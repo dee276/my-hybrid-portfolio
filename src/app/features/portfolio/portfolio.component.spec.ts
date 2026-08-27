@@ -22,4 +22,24 @@ describe('PortfolioComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('should filter projects when a filter button is clicked', () => {
+  const compiled = fixture.nativeElement as HTMLElement;
+  const buttons = Array.from(compiled.querySelectorAll('button'));
+
+  const dataButton = buttons.find((button) =>
+    button.textContent?.includes('Data'),
+  );
+
+  dataButton?.click();
+  fixture.detectChanges();
+
+  const cards = compiled.querySelectorAll('app-project-card');
+
+  expect(cards.length).toBe(1);
+  expect(compiled.textContent).toContain('Market Intelligence Automated Scraper');
+  expect(compiled.textContent).not.toContain('SmartFactory IoT Gateway');
+  expect(compiled.textContent).not.toContain('LXTApp Architecture Engine');
+});
+
 });
