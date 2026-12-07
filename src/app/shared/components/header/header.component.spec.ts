@@ -3,6 +3,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { Router } from '@angular/router';
 import { routes } from '../../../app.routes';
+import { THEME_STORAGE_KEY } from '../../../core/services/theme.service';
 
 import { HeaderComponent } from './header.component';
 
@@ -11,6 +12,7 @@ describe('HeaderComponent', () => {
   let fixture: ComponentFixture<HeaderComponent>;
 
   beforeEach(async () => {
+    localStorage.removeItem(THEME_STORAGE_KEY);
     await TestBed.configureTestingModule({
       imports: [HeaderComponent],
       providers: [provideZonelessChangeDetection(), provideRouter(routes)],
@@ -43,5 +45,26 @@ describe('HeaderComponent', () => {
     const compiled = fixture.nativeElement as HTMLElement;
 
     expect(Array.from(compiled.querySelectorAll('nav a')).map((link) => link.getAttribute('href'))).toEqual(['/en', '/en/about', '/en/skills', '/en/portfolio', '/en/author']);
+  });
+
+  it('renders an English theme button that toggles its accessible state', async () => {
+    await TestBed.inject(Router).navigateByUrl('/en');
+    fixture.detectChanges();
+    const button = fixture.nativeElement.querySelector('.theme-toggle') as HTMLButtonElement;
+
+    expect(button.textContent).toContain('Dark theme');
+    expect(button.getAttribute('aria-label')).toBe('Activate dark theme');
+    expect(button.getAttribute('aria-pressed')).toBe('false');
+    expect(button.tagName).toBe('BUTTON');
+    expect(button.type).toBe('button');
+    button.focus();
+    expect(document.activeElement).toBe(button);
+
+    button.click();
+    fixture.detectChanges();
+
+    expect(button.textContent).toContain('Light theme');
+    expect(button.getAttribute('aria-label')).toBe('Activate light theme');
+    expect(button.getAttribute('aria-pressed')).toBe('true');
   });
 });

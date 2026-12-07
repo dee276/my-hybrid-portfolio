@@ -68,6 +68,16 @@ describe('ThemeService', () => {
     expect(service.hasExplicitPreference()).toBeTrue();
   });
 
+  it('restores an explicit light choice over a dark system preference', () => {
+    systemDark = true;
+    localStorage.setItem(THEME_STORAGE_KEY, 'light');
+    const service = createService();
+
+    expect(service.theme()).toBe('light');
+    expect(service.hasExplicitPreference()).toBeTrue();
+    expect(document.documentElement.dataset['theme']).toBe('light');
+  });
+
   it('ignores invalid saved values', () => {
     systemDark = true;
     localStorage.setItem(THEME_STORAGE_KEY, 'sepia');
