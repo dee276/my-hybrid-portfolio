@@ -1,8 +1,19 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
 <head>
+  <script>
+    (function () {
+      var key = 'dudley-portfolio-theme';
+      var stored = null;
+      try { stored = window.localStorage.getItem(key); } catch (_) {}
+      var valid = stored === 'light' || stored === 'dark';
+      var theme = valid ? stored : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      if (typeof document !== 'undefined') document.documentElement.setAttribute('data-theme', theme);
+    }());
+  </script>
   <meta charset="utf-8">
-  <title>MyHybridPortfolio</title>
+  <title>Dudley Orestil | Ingénierie, automatisation et logiciel</title>
+  <meta name="description" content="Portfolio de Dudley Orestil : automatisation industrielle, logiciel, simulation scientifique, data, IA et cloud-native." />
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/x-icon" href="favicon.ico">

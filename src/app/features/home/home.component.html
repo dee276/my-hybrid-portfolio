@@ -1,25 +1,22 @@
 <section class="hero">
-  <p class="eyebrow">Portfolio ingénieur hybride</p>
+  <p class="eyebrow">{{ content.content().home.eyebrow }}</p>
 
-  <h1>Construire des systèmes qui relient matériel, logiciel et données.</h1>
+  <h1>{{ content.content().home.title }}</h1>
 
-  <p class="intro">
-    Je développe un profil à l'intersection de l'instrumentation, de
-    l'architecture logicielle, des pipelines de données et de l'automatisation.
-  </p>
+  <p class="intro">{{ content.content().home.intro }}</p>
 
   <div class="actions">
-    <a routerLink="/portfolio">Voir les projets</a>
-    <a routerLink="/about" class="secondary">Comprendre le parcours</a>
+    <a [routerLink]="content.localizedPath('portfolio')">{{ content.content().home.projectsLink }}</a>
+    <a [routerLink]="content.localizedPath('author')" class="secondary">{{ content.content().home.authorLink }}</a>
   </div>
 </section>
 
-<section class="highlights" aria-label="Sections principales">
-  @for (highlight of highlights; track highlight.title) {
+<section class="highlights" [attr.aria-label]="content.content().home.highlightsLabel">
+  @for (highlight of content.content().home.highlights; track highlight.title) {
     <article>
       <h2>{{ highlight.title }}</h2>
       <p>{{ highlight.description }}</p>
-      <a [routerLink]="highlight.link">{{ highlight.linkLabel }}</a>
+      <a [routerLink]="content.localizedPath(highlight.page)">{{ highlight.linkLabel }}</a>
     </article>
   }
 </section>

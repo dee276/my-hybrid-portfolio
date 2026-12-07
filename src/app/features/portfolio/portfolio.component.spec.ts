@@ -1,5 +1,6 @@
 import { provideZonelessChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 
 import { PortfolioComponent } from './portfolio.component';
 
@@ -10,7 +11,7 @@ describe('PortfolioComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [PortfolioComponent],
-      providers: [provideZonelessChangeDetection()],
+      providers: [provideZonelessChangeDetection(), provideRouter([])],
     })
     .compileComponents();
 
@@ -36,31 +37,28 @@ describe('PortfolioComponent', () => {
 
   const cards = compiled.querySelectorAll('app-project-card');
 
-  expect(cards.length).toBe(1);
-  expect(compiled.textContent).toContain('Market Intelligence Automated Scraper');
-  expect(compiled.textContent).not.toContain('SmartFactory IoT Gateway');
-  expect(compiled.textContent).not.toContain('LXTApp Architecture Engine');
+  expect(cards.length).toBe(2);
+  expect(compiled.textContent).toContain('FleetPulse');
+  expect(compiled.textContent).toContain('Retail Analytics Platform');
+  expect(compiled.textContent).not.toContain('Physics Engineering Hub');
+  expect(compiled.textContent).not.toContain('AI Coding Agent');
+  expect(dataButton?.getAttribute('aria-pressed')).toBe('true');
 });
 
-it('should render an empty state when no project matches the selected filter', () => {
+it('should isolate the automation project', () => {
   const compiled = fixture.nativeElement as HTMLElement;
   const buttons = Array.from(compiled.querySelectorAll('button'));
 
-  const devopsButton = buttons.find((button) =>
-    button.textContent?.includes('DevOps'),
+  const automationButton = buttons.find((button) =>
+    button.textContent?.includes('Automatisation'),
   );
 
-  devopsButton?.click();
+  automationButton?.click();
   fixture.detectChanges();
 
   const cards = compiled.querySelectorAll('app-project-card');
-  const emptyState = compiled.querySelector('.empty-state');
-
-  expect(cards.length).toBe(0);
-  expect(emptyState).toBeTruthy();
-  expect(emptyState?.textContent).toContain(
-    "Aucun projet ne correspond à ce filtre pour l'instant",
-  );
+  expect(cards.length).toBe(1);
+  expect(compiled.textContent).toContain('Cellule automatisée Festo');
 });
 
 

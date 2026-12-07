@@ -1,13 +1,16 @@
 <section class="portfolio">
-  <p class="eyebrow">Portfolio</p>
+  <p class="eyebrow">{{ content.content().portfolio.eyebrow }}</p>
 
-  <h1>Projets-cadres</h1>
+  <h1>{{ content.content().portfolio.title }}</h1>
 
-  <div class="filters" aria-label="Filtres de projets">
-    @for (filter of filters; track filter.value) {
+  <p class="intro">{{ content.content().portfolio.intro }}</p>
+
+  <div class="filters" role="group" [attr.aria-label]="content.content().portfolio.filtersLabel">
+    @for (filter of filters(); track filter.value) {
       <button
         type="button"
         [class.active]="projectService.selectedFilter() === filter.value"
+        [attr.aria-pressed]="projectService.selectedFilter() === filter.value"
         (click)="projectService.updateFilter(filter.value)"
       >
         {{ filter.label }}
@@ -23,7 +26,7 @@
   </div>
 } @else {
   <p class="empty-state">
-    Aucun projet ne correspond à ce filtre pour l'instant.
+    {{ content.content().portfolio.emptyState }}
   </p>
 }
 </section>

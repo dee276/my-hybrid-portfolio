@@ -11,12 +11,38 @@ article {
   border-radius: var(--radius-card);
 }
 
+.card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
 .quadrant {
-  margin: 0 0 8px;
+  margin: 0;
   color: var(--color-primary);
   font-size: 0.82rem;
   font-weight: 700;
   text-transform: uppercase;
+}
+
+.status {
+  margin: 0;
+  padding: 4px 8px;
+  color: var(--color-text-muted);
+  background: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status.released {
+  color: var(--color-success);
+  background: var(--color-success-bg);
+  border-color: var(--color-success-border);
 }
 
 h2 {

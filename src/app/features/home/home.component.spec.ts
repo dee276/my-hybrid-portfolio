@@ -28,10 +28,11 @@ describe('HomeComponent', () => {
   const compiled = fixture.nativeElement as HTMLElement;
   const cards = compiled.querySelectorAll('.highlights article');
 
-  expect(cards.length).toBe(3);
+  expect(cards.length).toBe(4);
   expect(compiled.textContent).toContain('Parcours hybride');
   expect(compiled.textContent).toContain('Matrice de compétences');
-  expect(compiled.textContent).toContain('Projets-cadres');
+  expect(compiled.textContent).toContain('Projets d’ingénierie');
+  expect(compiled.textContent).toContain('Auteur technique');
 });
 
 });
