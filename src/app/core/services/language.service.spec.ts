@@ -26,12 +26,15 @@ describe('LanguageService', () => {
   });
 
   it('switches language while preserving the current page and html lang', async () => {
-    await router.navigateByUrl('/en/author');
+    await router.navigateByUrl('/fr/portfolio');
+    await language.switchTo('en');
 
     expect(language.language()).toBe('en');
-    expect(content.content().author.eyebrow).toBe('Technical author');
+    expect(router.url).toBe('/en/portfolio');
+    expect(content.content().portfolio.eyebrow).toBe('Portfolio');
     expect(document.documentElement.lang).toBe('en');
 
+    await router.navigateByUrl('/en/author');
     await language.switchTo('fr');
 
     expect(router.url).toBe('/fr/author');

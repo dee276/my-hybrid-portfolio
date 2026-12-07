@@ -48,6 +48,7 @@ export interface PortfolioContent {
   filtersLabel: string;
   filters: { all: string; 'data-ai': string; software: string; 'cloud-devops': string; automation: string; engineering: string };
   emptyState: string;
+  cardLabels: { problem: string; outcome: string; technologies: string; highlights: string; repository: string };
 }
 
 export interface AuthorContent {
@@ -66,10 +67,10 @@ export interface AuthorContent {
     audience: string;
     description: string;
     topics: string[];
+    coverLabel: string;
   };
   collectionTitle: string;
   collectionDescription: string;
-  cardLabels: { problem: string; outcome: string; technologies: string; highlights: string; repository: string };
 }
 
 export interface SiteContent {

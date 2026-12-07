@@ -14,18 +14,18 @@
 
   <div class="insights">
     <div>
-      <h3>{{ content.content().author.cardLabels.problem }}</h3>
+      <h3>{{ content.content().portfolio.cardLabels.problem }}</h3>
       <p>{{ project().problem }}</p>
     </div>
 
     <div>
-      <h3>{{ content.content().author.cardLabels.outcome }}</h3>
+      <h3>{{ content.content().portfolio.cardLabels.outcome }}</h3>
       <p>{{ project().outcome }}</p>
     </div>
   </div>
 
   <div class="section">
-    <h3>{{ content.content().author.cardLabels.technologies }}</h3>
+    <h3>{{ content.content().portfolio.cardLabels.technologies }}</h3>
 
     <ul class="tech-list">
       @for (tech of project().techStack; track tech) {
@@ -35,7 +35,7 @@
   </div>
 
   <div class="section">
-    <h3>{{ content.content().author.cardLabels.highlights }}</h3>
+    <h3>{{ content.content().portfolio.cardLabels.highlights }}</h3>
 
     <ul class="feature-list">
       @for (feature of project().features; track feature) {
@@ -45,7 +45,7 @@
   </div>
     @if (project().gitLink) {
     <a class="project-link" [href]="project().gitLink" target="_blank" rel="noopener">
-      {{ content.content().author.cardLabels.repository }}
+      {{ content.content().portfolio.cardLabels.repository }}
     </a>
   }
 </article>
