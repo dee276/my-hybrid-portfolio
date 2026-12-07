@@ -46,6 +46,19 @@ describe('SkillsMatrixComponent', () => {
     expect(compiled.textContent).toContain('En développement actif');
     expect(compiled.textContent).toContain('Objectif professionnel');
     expect(compiled.textContent).toContain('GRAFCET & GEMMA');
+    expect(compiled.textContent).toContain('Studio 5000');
+    expect(compiled.textContent).toContain('PanelView');
+
+    const automationDetails = compiled.querySelector('.details');
+    expect(automationDetails?.textContent).toContain('Pratiqué et démontré');
+
+    const hardwareButton = Array.from(compiled.querySelectorAll('button')).find((button) =>
+      button.textContent?.includes('Électronique'),
+    );
+    hardwareButton?.click();
+    fixture.detectChanges();
+
+    expect(compiled.textContent).toContain('Raspberry Pi & Arduino');
   });
 
 });

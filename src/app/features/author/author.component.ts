@@ -22,11 +22,11 @@ export class AuthorComponent {
     {
       title: 'GRAFCET et GEMMA — Manuel d’apprentissage',
       subtitle:
-        'Parcours d’apprentissage : GRAFCET, machine de Moore, Ladder et GEMMA',
+        'De zéro au niveau junior fonctionnel : Grafcet, machine de Moore, diagramme échelle et GEMMA',
       date: 'Décembre 2026',
       status: 'Manuel complété',
       pages: 89,
-      audience: 'Étudiants de première et deuxième année et stagiaires',
+      audience: 'Étudiants de première et deuxième année et stagiaires arrivant sur un projet d’automatisation',
       description:
         "Un parcours progressif pour lire et écrire un GRAFCET, le traduire en Ladder, coordonner plusieurs graphes et structurer les modes de marche et d'arrêt avec le GEMMA.",
       topics: [

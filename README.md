@@ -11,7 +11,7 @@ industrielle, du logiciel, de la simulation scientifique, des données et du clo
 - une section Auteur consacrée aux manuels techniques;
 - le manuel **GRAFCET et GEMMA — Manuel d’apprentissage**, terminé en décembre 2026, en 89 pages, pour les étudiants de première et deuxième année et les stagiaires.
 
-Les statuts affichés décrivent le niveau de confirmation disponible dans les dépôts publics :
+Les statuts affichés reposent sur des projets, dépôts, laboratoires et formations vérifiables;
 ils ne constituent pas une déclaration de maîtrise générale. Le manuel n’est pas distribué
 depuis ce site.
 

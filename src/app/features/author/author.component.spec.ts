@@ -22,6 +22,11 @@ describe('AuthorComponent', () => {
     expect(compiled.textContent).toContain('GRAFCET et GEMMA');
     expect(compiled.textContent).toContain('89 pages');
     expect(compiled.textContent).toContain('Manuel complété');
-    expect(compiled.textContent).toContain('première et deuxième année et stagiaires');
+    expect(compiled.textContent).toContain(
+      'De zéro au niveau junior fonctionnel : Grafcet, machine de Moore, diagramme échelle et GEMMA',
+    );
+    expect(compiled.textContent).toContain(
+      'première et deuxième année et stagiaires arrivant sur un projet d’automatisation',
+    );
   });
 });
