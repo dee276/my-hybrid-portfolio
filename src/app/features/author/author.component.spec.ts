@@ -22,5 +22,6 @@ describe('AuthorComponent', () => {
     expect(compiled.textContent).toContain('GRAFCET et GEMMA');
     expect(compiled.textContent).toContain('89 pages');
     expect(compiled.textContent).toContain('Manuel complété');
+    expect(compiled.textContent).toContain('première et deuxième année et stagiaires');
   });
 });

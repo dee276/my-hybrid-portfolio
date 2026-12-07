@@ -42,8 +42,9 @@ describe('SkillsMatrixComponent', () => {
   it('should distinguish practiced and developing skills', () => {
     const compiled = fixture.nativeElement as HTMLElement;
 
-    expect(compiled.textContent).toContain('Pratiqué');
-    expect(compiled.textContent).toContain('En développement');
+    expect(compiled.textContent).toContain('Pratiqué et démontré');
+    expect(compiled.textContent).toContain('En développement actif');
+    expect(compiled.textContent).toContain('Objectif professionnel');
     expect(compiled.textContent).toContain('GRAFCET & GEMMA');
   });
 

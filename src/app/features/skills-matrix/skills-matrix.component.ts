@@ -8,7 +8,7 @@ type SkillGroupId =
   | 'hardware'
   | 'engineering';
 
-type SkillLevel = 'Pratiqué' | 'En développement';
+type SkillLevel = 'Pratiqué et démontré' | 'En développement actif' | 'Objectif professionnel';
 
 interface Skill {
   name: string;
@@ -38,10 +38,10 @@ export class SkillsMatrixComponent {
       description:
         "Décrire, programmer et superviser le comportement séquentiel d'une machine.",
       skills: [
-        { name: 'GRAFCET & GEMMA', level: 'Pratiqué' },
-        { name: 'Studio 5000 & Ladder', level: 'Pratiqué' },
-        { name: 'ControlLogix & PanelView', level: 'Pratiqué' },
-        { name: 'ROS 2 & OpenPLC', level: 'En développement' },
+        { name: 'GRAFCET & GEMMA', level: 'Pratiqué et démontré' },
+        { name: 'Studio 5000, Ladder & PanelView', level: 'En développement actif' },
+        { name: 'ControlLogix', level: 'En développement actif' },
+        { name: 'ROS 2 & OpenPLC', level: 'Objectif professionnel' },
       ],
     },
     {
@@ -51,11 +51,12 @@ export class SkillsMatrixComponent {
       description:
         'Concevoir des applications structurées, lisibles et maintenables.',
       skills: [
-        { name: 'Angular & TypeScript', level: 'Pratiqué' },
-        { name: 'Python & Flask', level: 'Pratiqué' },
-        { name: 'Java & C#', level: 'Pratiqué' },
-        { name: 'Rust & C++ moderne', level: 'En développement' },
-        { name: 'Architecture & tests', level: 'En développement' },
+        { name: 'Angular & TypeScript', level: 'Pratiqué et démontré' },
+        { name: 'Python & Flask', level: 'Pratiqué et démontré' },
+        { name: 'Java', level: 'Pratiqué et démontré' },
+        { name: 'C#', level: 'En développement actif' },
+        { name: 'Rust & C++ moderne', level: 'Objectif professionnel' },
+        { name: 'Architecture & tests', level: 'En développement actif' },
       ],
     },
     {
@@ -65,11 +66,11 @@ export class SkillsMatrixComponent {
       description:
         'Transformer des données brutes en information exploitable pour la décision.',
       skills: [
-        { name: 'Python, pandas & SQL', level: 'Pratiqué' },
-        { name: 'Dash & visualisation', level: 'Pratiqué' },
-        { name: 'Pipelines de données', level: 'En développement' },
-        { name: 'Machine learning & Hugging Face', level: 'En développement' },
-        { name: 'Agents LLM & MCP', level: 'En développement' },
+        { name: 'Python & SQL', level: 'Pratiqué et démontré' },
+        { name: 'Dash & visualisation', level: 'Pratiqué et démontré' },
+        { name: 'Pandas & pipelines de données', level: 'En développement actif' },
+        { name: 'Machine learning & Hugging Face', level: 'Objectif professionnel' },
+        { name: 'Agents LLM & MCP', level: 'En développement actif' },
       ],
     },
     {
@@ -79,11 +80,11 @@ export class SkillsMatrixComponent {
       description:
         "Automatiser la livraison, l'environnement et les outils autour du développement.",
       skills: [
-        { name: 'Git & GitHub Actions', level: 'Pratiqué' },
-        { name: 'Docker & Compose', level: 'Pratiqué' },
-        { name: 'Terraform', level: 'Pratiqué' },
-        { name: 'Kubernetes, Cilium & eBPF', level: 'En développement' },
-        { name: 'SRE & observabilité', level: 'En développement' },
+        { name: 'Git & GitHub Actions', level: 'Pratiqué et démontré' },
+        { name: 'Docker & Compose', level: 'Pratiqué et démontré' },
+        { name: 'Terraform', level: 'En développement actif' },
+        { name: 'Kubernetes, Cilium & eBPF', level: 'Objectif professionnel' },
+        { name: 'SRE & observabilité', level: 'Objectif professionnel' },
       ],
     },
     {
@@ -93,10 +94,10 @@ export class SkillsMatrixComponent {
       description:
         "Relier capteurs, instrumentation, calcul embarqué et contraintes physiques.",
       skills: [
-        { name: 'Instrumentation & mesure', level: 'Pratiqué' },
-        { name: 'Électronique', level: 'Pratiqué' },
-        { name: 'Raspberry Pi & Arduino', level: 'Pratiqué' },
-        { name: 'FPGA, Verilog & VHDL', level: 'En développement' },
+        { name: 'Instrumentation & mesure', level: 'En développement actif' },
+        { name: 'Électronique', level: 'En développement actif' },
+        { name: 'Raspberry Pi & Arduino', level: 'Objectif professionnel' },
+        { name: 'FPGA, Verilog & VHDL', level: 'Objectif professionnel' },
       ],
     },
     {
@@ -106,10 +107,10 @@ export class SkillsMatrixComponent {
       description:
         "Modéliser un système, expliciter les hypothèses et rendre les résultats vérifiables.",
       skills: [
-        { name: 'Statique & cinématique', level: 'Pratiqué' },
-        { name: 'Three.js & visualisation 3D', level: 'Pratiqué' },
-        { name: 'Conception de systèmes de production', level: 'En développement' },
-        { name: 'Robotique & simulation temps réel', level: 'En développement' },
+        { name: 'Statique & cinématique', level: 'Pratiqué et démontré' },
+        { name: 'Three.js & visualisation 3D', level: 'Pratiqué et démontré' },
+        { name: 'Conception de systèmes de production', level: 'En développement actif' },
+        { name: 'Robotique & simulation temps réel', level: 'Objectif professionnel' },
       ],
     },
   ];

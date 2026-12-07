@@ -6,10 +6,14 @@ industrielle, du logiciel, de la simulation scientifique, des données et du clo
 ## Ce que le site présente
 
 - une sélection de projets avec leur état réel : complété, actif ou en apprentissage;
-- une matrice qui distingue les compétences pratiquées de celles en développement;
+- une matrice qui distingue les compétences pratiquées et démontrées, celles en développement actif et les objectifs professionnels;
 - le parcours en génie physique, systèmes informatiques, opérations et GPA à l’ÉTS;
 - une section Auteur consacrée aux manuels techniques;
-- le manuel **GRAFCET et GEMMA — Manuel d’apprentissage**, complété en décembre 2026.
+- le manuel **GRAFCET et GEMMA — Manuel d’apprentissage**, terminé en décembre 2026, en 89 pages, pour les étudiants de première et deuxième année et les stagiaires.
+
+Les statuts affichés décrivent le niveau de confirmation disponible dans les dépôts publics :
+ils ne constituent pas une déclaration de maîtrise générale. Le manuel n’est pas distribué
+depuis ce site.
 
 ## Stack
 

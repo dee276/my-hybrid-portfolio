@@ -17,10 +17,10 @@ export class ProjectService {
       problem:
         "Transformer des problèmes de mécanique souvent résolus sur papier en outils visuels, vérifiables et réutilisables.",
       outcome:
-        "Une V1 testée avec laboratoires d'équilibre 2D/3D, exports CSV/PNG, solveurs déterministes et déploiement reproductible.",
+        "Une V1 documentée avec laboratoires d'équilibre 2D/3D, exports CSV/PNG et solveurs déterministes ; Docker et Terraform servent à la validation locale.",
       quadrant: 'engineering',
       status: 'released',
-      statusLabel: 'V1 complétée',
+      statusLabel: 'V1 documentée',
       techStack: ['Angular 20', 'TypeScript', 'Three.js', 'Docker', 'Terraform'],
       features: [
         'Équilibre 2D et 3D avec résidus de forces et de moments',
@@ -38,7 +38,7 @@ export class ProjectService {
       problem:
         "Comprendre concrètement comment un agent relie requêtes HTTP, modèle de langage, outils et boucle d'exécution.",
       outcome:
-        "Un agent minimal construit par étapes avec API compatible OpenAI et exécution d'outils typés.",
+        "Un point de départ Java pour le défi CodeCrafters, construit par étapes autour des appels REST et du tool calling.",
       quadrant: 'software',
       status: 'active',
       statusLabel: 'En développement',
@@ -46,7 +46,7 @@ export class ProjectService {
       features: [
         'Requêtes vers une API de modèle de langage',
         'Définition et exécution d’outils',
-        'Progression validée par les tests CodeCrafters',
+        'Progression suivie avec les étapes du défi CodeCrafters',
       ],
       gitLink: 'https://github.com/dee276/codecrafters-claude-code',
     },
@@ -62,7 +62,7 @@ export class ProjectService {
         "Une application Flask structurée avec ORM, endpoints REST et visualisations Chart.js.",
       quadrant: 'data-ai',
       status: 'released',
-      statusLabel: 'Démonstrateur complété',
+      statusLabel: 'Démonstrateur dans le dépôt',
       techStack: ['Python', 'Flask', 'SQLAlchemy', 'SQLite', 'Chart.js'],
       features: [
         'Modèle Vehicle–Trip et persistance relationnelle',
@@ -80,7 +80,7 @@ export class ProjectService {
       problem:
         "Passer de données publiques et transactionnelles à des indicateurs fiables pour la décision.",
       outcome:
-        "Une fondation testée combinant Dash, MySQL, Poetry, Docker Compose et contrôles CI.",
+        "Une base de travail avec Dash, MySQL, Poetry, Docker Compose et contrôles CI ; Render reste une cible prévue.",
       quadrant: 'data-ai',
       status: 'active',
       statusLabel: 'En développement',
@@ -88,7 +88,7 @@ export class ProjectService {
       features: [
         'Collecte, transformation et validation de données',
         'Qualité automatisée avec Ruff et pytest',
-        'Architecture prête pour le déploiement',
+        'Déploiement Render envisagé après stabilisation',
       ],
       gitLink: 'https://github.com/dee276/data_analytics_project',
     },
@@ -101,15 +101,15 @@ export class ProjectService {
       problem:
         "Étudier chaque couche de livraison logicielle sans masquer les mécanismes derrière une plateforme prête à l'emploi.",
       outcome:
-        "Une base Spring Boot/Vaadin testée, versionnée et destinée à évoluer vers conteneurs, CI/CD et exploitation.",
+        "Une application Spring Boot/Vaadin minimale correspondant à l'étape 1 du parcours d'apprentissage.",
       quadrant: 'cloud-devops',
       status: 'learning',
       statusLabel: 'Parcours actif',
       techStack: ['Java 25', 'Spring Boot', 'Vaadin', 'Maven', 'Docker'],
       features: [
-        'Application et tests Maven reproductibles',
-        'Progression DevOps découpée en jalons',
-        'CI/CD, conteneurisation et SRE planifiés',
+        'Application et tests Maven exécutables localement',
+        'Progression DevOps découpée en étapes',
+        'Conteneurisation et CI/CD prévus pour les étapes suivantes',
       ],
       gitLink: 'https://github.com/dee276/vaadin-devops-learning',
     },
@@ -125,7 +125,7 @@ export class ProjectService {
         "Une logique ControlLogix structurée avec GRAFCET multi-graphes, registres de suivi et écrans PanelView.",
       quadrant: 'automation',
       status: 'released',
-      statusLabel: 'Laboratoire complété',
+      statusLabel: 'Expérience de laboratoire',
       techStack: ['Studio 5000', 'ControlLogix', 'Ladder', 'GRAFCET', 'PanelView'],
       features: [
         'Séquençage d’une cellule à six stations',
