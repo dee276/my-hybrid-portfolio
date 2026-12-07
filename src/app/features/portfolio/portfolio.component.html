@@ -5,11 +5,12 @@
 
   <p class="intro">{{ content.content().portfolio.intro }}</p>
 
-  <div class="filters" [attr.aria-label]="content.content().portfolio.filtersLabel">
+  <div class="filters" role="group" [attr.aria-label]="content.content().portfolio.filtersLabel">
     @for (filter of filters(); track filter.value) {
       <button
         type="button"
         [class.active]="projectService.selectedFilter() === filter.value"
+        [attr.aria-pressed]="projectService.selectedFilter() === filter.value"
         (click)="projectService.updateFilter(filter.value)"
       >
         {{ filter.label }}

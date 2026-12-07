@@ -33,7 +33,7 @@ describe('HeaderComponent', () => {
     const links = Array.from(compiled.querySelectorAll('nav a'));
 
     expect(links.map((link) => link.getAttribute('href'))).toEqual(['/fr', '/fr/about', '/fr/skills', '/fr/portfolio', '/fr/author']);
-    expect(compiled.querySelector('[role="group"]')?.getAttribute('aria-label')).toBe('Language / Langue');
+    expect(compiled.querySelector('[role="group"]')?.getAttribute('aria-label')).toBe('Langue');
     expect(compiled.querySelectorAll('.language-switcher button').length).toBe(2);
     expect(compiled.querySelector('.theme-toggle')?.getAttribute('aria-label')).toBe('Activer le thème sombre');
     expect(compiled.querySelector('.theme-toggle')?.getAttribute('aria-pressed')).toBe('false');
@@ -63,6 +63,7 @@ describe('HeaderComponent', () => {
     button.click();
     fixture.detectChanges();
 
+    expect(document.activeElement).toBe(button);
     expect(button.textContent).toContain('Light theme');
     expect(button.getAttribute('aria-label')).toBe('Activate light theme');
     expect(button.getAttribute('aria-pressed')).toBe('true');

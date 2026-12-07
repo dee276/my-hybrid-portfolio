@@ -42,6 +42,7 @@ describe('PortfolioComponent', () => {
   expect(compiled.textContent).toContain('Retail Analytics Platform');
   expect(compiled.textContent).not.toContain('Physics Engineering Hub');
   expect(compiled.textContent).not.toContain('AI Coding Agent');
+  expect(dataButton?.getAttribute('aria-pressed')).toBe('true');
 });
 
 it('should isolate the automation project', () => {

@@ -11,6 +11,8 @@ export interface NavigationContent {
   portfolio: string;
   author: string;
   ariaLabel: string;
+  languageLabel: string;
+  skipLink: string;
 }
 
 export interface HomeContent {

@@ -2,15 +2,15 @@
   <a [routerLink]="content.localizedPath('home')" class="brand">Dudley Orestil</a>
 
   <nav [attr.aria-label]="content.content().navigation.ariaLabel">
-    <a [routerLink]="content.localizedPath('home')" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">{{ content.content().navigation.home }}</a>
-    <a [routerLink]="content.localizedPath('about')" routerLinkActive="active">{{ content.content().navigation.about }}</a>
-    <a [routerLink]="content.localizedPath('skills')" routerLinkActive="active">{{ content.content().navigation.skills }}</a>
-    <a [routerLink]="content.localizedPath('portfolio')" routerLinkActive="active">{{ content.content().navigation.portfolio }}</a>
-    <a [routerLink]="content.localizedPath('author')" routerLinkActive="active">{{ content.content().navigation.author }}</a>
+    <a [routerLink]="content.localizedPath('home')" routerLinkActive="active" ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{ exact: true }">{{ content.content().navigation.home }}</a>
+    <a [routerLink]="content.localizedPath('about')" routerLinkActive="active" ariaCurrentWhenActive="page">{{ content.content().navigation.about }}</a>
+    <a [routerLink]="content.localizedPath('skills')" routerLinkActive="active" ariaCurrentWhenActive="page">{{ content.content().navigation.skills }}</a>
+    <a [routerLink]="content.localizedPath('portfolio')" routerLinkActive="active" ariaCurrentWhenActive="page">{{ content.content().navigation.portfolio }}</a>
+    <a [routerLink]="content.localizedPath('author')" routerLinkActive="active" ariaCurrentWhenActive="page">{{ content.content().navigation.author }}</a>
   </nav>
 
   <div class="header-controls">
-  <div class="language-switcher" role="group" aria-label="Language / Langue">
+  <div class="language-switcher" role="group" [attr.aria-label]="content.content().navigation.languageLabel">
     <button type="button" [class.active]="languageService.language() === 'fr'" [attr.aria-pressed]="languageService.language() === 'fr'" (click)="languageService.switchTo('fr')">FR</button>
     <button type="button" [class.active]="languageService.language() === 'en'" [attr.aria-pressed]="languageService.language() === 'en'" (click)="languageService.switchTo('en')">EN</button>
   </div>

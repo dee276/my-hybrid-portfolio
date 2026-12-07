@@ -2,7 +2,7 @@ import { Language, SiteContent } from './i18n.model';
 
 export const CONTENT: Record<Language, SiteContent> = {
   fr: {
-    navigation: { home: 'Accueil', about: 'Parcours', skills: 'Compétences', portfolio: 'Projets', author: 'Auteur', ariaLabel: 'Navigation principale' },
+    navigation: { home: 'Accueil', about: 'Parcours', skills: 'Compétences', portfolio: 'Projets', author: 'Auteur', ariaLabel: 'Navigation principale', languageLabel: 'Langue', skipLink: 'Aller au contenu principal' },
     footer: 'Dudley Orestil · Ingénierie des systèmes, du logiciel et des données',
     home: {
       eyebrow: 'Dudley Orestil · Montréal',
@@ -46,7 +46,7 @@ export const CONTENT: Record<Language, SiteContent> = {
     theme: { groupLabel: 'Thème', light: 'Thème clair', dark: 'Thème sombre', activateLight: 'Activer le thème clair', activateDark: 'Activer le thème sombre' },
   },
   en: {
-    navigation: { home: 'Home', about: 'Background', skills: 'Skills', portfolio: 'Projects', author: 'Author', ariaLabel: 'Main navigation' },
+    navigation: { home: 'Home', about: 'Background', skills: 'Skills', portfolio: 'Projects', author: 'Author', ariaLabel: 'Main navigation', languageLabel: 'Language', skipLink: 'Skip to main content' },
     footer: 'Dudley Orestil · Systems, software and data engineering',
     home: {
       eyebrow: 'Dudley Orestil · Montréal', title: 'Connecting automation, software and intelligent systems.', intro: 'A physical engineering technologist and automated production engineering student, I build projects ranging from PLCs to web applications, scientific simulation and cloud-native systems.', projectsLink: 'View projects', authorLink: 'View publications', highlightsLabel: 'Main sections',

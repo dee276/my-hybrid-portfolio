@@ -10,7 +10,7 @@
 
   <div class="matrix">
     @for (skillGroup of content.content().skills.groups; track skillGroup.id) {
-      <button type="button" [class.active]="selectedGroupId() === skillGroup.id" (click)="selectGroup(skillGroup.id)">
+      <button type="button" [class.active]="selectedGroupId() === skillGroup.id" [attr.aria-pressed]="selectedGroupId() === skillGroup.id" (click)="selectGroup(skillGroup.id)">
         <span class="label">{{ skillGroup.label }}</span><span class="title">{{ skillGroup.title }}</span>
       </button>
     }

@@ -38,6 +38,7 @@ describe('SkillsMatrixComponent', () => {
   fixture.detectChanges();
 
   expect(compiled.querySelector('.details h2')?.textContent).toContain('Data');
+  expect(dataButton?.getAttribute('aria-pressed')).toBe('true');
   });
 
   it('should distinguish practiced and developing skills', () => {

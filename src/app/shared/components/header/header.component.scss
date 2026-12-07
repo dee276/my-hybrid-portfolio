@@ -33,6 +33,9 @@ nav {
 }
 
 nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--color-text-muted);
   font-size: 0.95rem;
   text-decoration: none;
@@ -51,6 +54,8 @@ nav a.active {
 .header-controls { display: flex; align-items: center; gap: 8px; }
 
 .language-switcher button {
+  min-width: 44px;
+  min-height: 44px;
   padding: 5px 8px;
   color: var(--color-text-muted);
   background: transparent;
@@ -69,8 +74,8 @@ nav a.active {
 }
 
 .theme-toggle {
-  min-height: 34px;
-  padding: 5px 10px;
+  min-height: 44px;
+  padding: 8px 12px;
   color: var(--color-text-muted);
   background: var(--color-surface);
   border: 1px solid var(--color-border-strong);
@@ -89,4 +94,6 @@ nav a.active {
 
 @media (max-width: 680px) {
   .header-controls { align-self: stretch; justify-content: space-between; }
+
+  nav { gap: 4px 12px; }
 }
