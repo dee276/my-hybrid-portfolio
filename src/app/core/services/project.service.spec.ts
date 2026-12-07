@@ -18,21 +18,21 @@ describe('ProjectService', () => {
   });
 
   it('should return all projects by default', () => {
-    expect(service.filteredProjects().length).toBe(3);
+    expect(service.filteredProjects().length).toBe(6);
   });
 
   it('should filter projects by quadrant', () => {
-    service.updateFilter('data');
+    service.updateFilter('data-ai');
 
-    expect(service.selectedFilter()).toBe('data');
-    expect(service.filteredProjects().length).toBe(1);
-    expect(service.filteredProjects()[0].quadrant).toBe('data');
+    expect(service.selectedFilter()).toBe('data-ai');
+    expect(service.filteredProjects().length).toBe(2);
+    expect(service.filteredProjects().every((project) => project.quadrant === 'data-ai')).toBeTrue();
   });
 
-  it('should return an empty list when no project matches the filter', () => {
-    service.updateFilter('devops');
+  it('should expose the industrial automation project', () => {
+    service.updateFilter('automation');
 
-    expect(service.selectedFilter()).toBe('devops');
-    expect(service.filteredProjects()).toEqual([]);
+    expect(service.filteredProjects().length).toBe(1);
+    expect(service.filteredProjects()[0].title).toContain('Festo');
   });
 });

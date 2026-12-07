@@ -30,17 +30,23 @@ export class AboutComponent {
       period: '2023 - 2026',
       title: 'Systèmes informatiques et électroniques',
       description:
-        "Approfondissement en programmation, architecture logicielle, bases de données et systèmes informatiques.",
+        "Études universitaires à l'UQAM et approfondissement autonome en programmation, architecture logicielle, données et systèmes.",
     },
     {
-      period: 'Aujourd’hui',
-      title: 'Profil ingénieur hybride',
+      period: '2024 - 2026',
+      title: 'Leadership d’opérations chez LXT',
       description:
-        "Construction d'un profil reliant matériel, logiciel, données et automatisation DevOps.",
+        "Coordination d'équipe, intégration, assurance qualité, rapports de production et amélioration des processus.",
+    },
+    {
+      period: '2026 - aujourd’hui',
+      title: 'Génie de la production automatisée à l’ÉTS',
+      description:
+        "Développement d'un profil reliant automates industriels, conception, mécanique, logiciel, données et infrastructure cloud.",
     },
   ];
 
-    protected readonly focusAreas: FocusArea[] = [
+  protected readonly focusAreas: FocusArea[] = [
     {
       title: 'Comprendre le signal',
       description:
@@ -52,9 +58,9 @@ export class AboutComponent {
         'Transformer un besoin technique en composants, services, modèles de données et interfaces claires.',
     },
     {
-      title: 'Exploiter les données',
+      title: 'Automatiser et exploiter',
       description:
-        "Nettoyer, organiser et analyser des données pour les rendre utiles dans une application ou un pipeline.",
+        "Orchestrer une séquence industrielle, automatiser la livraison et transformer les données produites en information utile.",
     },
   ];
 }

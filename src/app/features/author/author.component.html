@@ -1,0 +1,68 @@
+<section class="author">
+  <p class="eyebrow">Auteur technique</p>
+
+  <h1>Documenter ce que j’apprends pour le rendre transmissible.</h1>
+
+  <p class="intro">
+    Mes manuels prolongent mes projets d’ingénierie. Ils organisent la théorie,
+    les méthodes, les erreurs fréquentes et les exercices dans un parcours que
+    peut suivre un autre étudiant ou un nouveau stagiaire.
+  </p>
+
+  <div class="principles" aria-label="Approche éditoriale">
+    <article>
+      <span>01</span>
+      <h2>Partir de zéro</h2>
+      <p>Définir les prérequis et construire chaque notion sans saut implicite.</p>
+    </article>
+    <article>
+      <span>02</span>
+      <h2>Relier théorie et pratique</h2>
+      <p>Passer des modèles et équations aux programmes, essais et diagnostics.</p>
+    </article>
+    <article>
+      <span>03</span>
+      <h2>Faire pratiquer</h2>
+      <p>Ajouter des exercices gradués, des pièges fréquents et des corrigés.</p>
+    </article>
+  </div>
+
+  <div class="publications">
+    @for (publication of publications; track publication.title) {
+      <article class="publication">
+        <div class="book-cover" aria-hidden="true">
+          <p>MANUEL 01</p>
+          <strong>GRAFCET<br />& GEMMA</strong>
+          <span>Dudley Orestil</span>
+        </div>
+
+        <div class="book-details">
+          <div class="meta">
+            <span>{{ publication.status }}</span>
+            <span>{{ publication.date }}</span>
+            <span>{{ publication.pages }} pages</span>
+          </div>
+
+          <h2>{{ publication.title }}</h2>
+          <p class="subtitle">{{ publication.subtitle }}</p>
+          <p>{{ publication.description }}</p>
+          <p class="audience"><strong>Pour qui :</strong> {{ publication.audience }}</p>
+
+          <ul>
+            @for (topic of publication.topics; track topic) {
+              <li>{{ topic }}</li>
+            }
+          </ul>
+        </div>
+      </article>
+    }
+  </div>
+
+  <aside>
+    <strong>Collection en développement</strong>
+    <p>
+      D’autres manuels suivront les parcours techniques du portfolio : génie
+      logiciel, cloud-native, données, systèmes embarqués et simulation.
+    </p>
+  </aside>
+</section>

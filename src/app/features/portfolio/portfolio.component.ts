@@ -15,9 +15,10 @@ export class PortfolioComponent {
 
   protected readonly filters: { label: string; value: ProjectFilter }[] = [
     { label: 'Tous', value: 'all' },
-    { label: 'Data', value: 'data' },
+    { label: 'Data & IA', value: 'data-ai' },
     { label: 'Software', value: 'software' },
-    { label: 'DevOps', value: 'devops' },
-    { label: 'Hardware', value: 'hardware' },
+    { label: 'Cloud & DevOps', value: 'cloud-devops' },
+    { label: 'Automatisation', value: 'automation' },
+    { label: 'Ingénierie', value: 'engineering' },
   ];
 }

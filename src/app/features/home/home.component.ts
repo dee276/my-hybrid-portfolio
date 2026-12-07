@@ -26,16 +26,23 @@ export class HomeComponent {
     {
       title: 'Matrice de compétences',
       description:
-        'Une vue organisée des compétences en hardware, software, data et DevOps.',
+        'Une vue honnête de ce qui est pratiqué aujourd’hui et de ce qui est activement développé.',
       link: '/skills',
       linkLabel: 'Explorer les compétences',
     },
     {
-      title: 'Projets-cadres',
+      title: 'Projets d’ingénierie',
       description:
-        'Trois projets pour démontrer la capacité à relier systèmes, données et automatisation.',
+        'Des réalisations vérifiables en simulation, automatisation, logiciel, data et cloud.',
       link: '/portfolio',
       linkLabel: 'Voir les projets',
+    },
+    {
+      title: 'Auteur technique',
+      description:
+        'Des manuels conçus pour transformer une progression technique en ressources pédagogiques structurées.',
+      link: '/author',
+      linkLabel: 'Découvrir les manuels',
     },
   ];
 }

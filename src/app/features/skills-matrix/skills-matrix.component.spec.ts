@@ -27,7 +27,7 @@ describe('SkillsMatrixComponent', () => {
   const compiled = fixture.nativeElement as HTMLElement;
   const buttons = compiled.querySelectorAll('button');
 
-  expect(buttons.length).toBe(4);
+  expect(buttons.length).toBe(6);
 
   const dataButton = Array.from(buttons).find((button) =>
     button.textContent?.includes('Data'),
@@ -37,6 +37,14 @@ describe('SkillsMatrixComponent', () => {
   fixture.detectChanges();
 
   expect(compiled.querySelector('.details h2')?.textContent).toContain('Data');
+  });
+
+  it('should distinguish practiced and developing skills', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+
+    expect(compiled.textContent).toContain('Pratiqué');
+    expect(compiled.textContent).toContain('En développement');
+    expect(compiled.textContent).toContain('GRAFCET & GEMMA');
   });
 
 });

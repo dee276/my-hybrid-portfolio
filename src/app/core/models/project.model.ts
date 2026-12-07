@@ -1,4 +1,11 @@
-export type ProjectQuadrant = 'data' | 'software' | 'devops' | 'hardware';
+export type ProjectQuadrant =
+  | 'data-ai'
+  | 'software'
+  | 'cloud-devops'
+  | 'automation'
+  | 'engineering';
+
+export type ProjectStatus = 'released' | 'active' | 'learning';
 
 export type ProjectFilter = 'all' | ProjectQuadrant;
 
@@ -10,6 +17,8 @@ export interface Project {
   problem: string;
   outcome: string;
   quadrant: ProjectQuadrant;
+  status: ProjectStatus;
+  statusLabel: string;
   techStack: string[];
   features: string[];
   gitLink?: string;

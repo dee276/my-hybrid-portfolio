@@ -15,6 +15,8 @@ describe('ProjectCardComponent', () => {
     problem: 'Test problem',
     outcome: 'Test outcome',
     quadrant: 'software',
+    status: 'released',
+    statusLabel: 'Complété',
     techStack: ['Angular', 'TypeScript'],
     features: ['Required input coverage'],
     gitLink: 'https://github.com/example/test-project',

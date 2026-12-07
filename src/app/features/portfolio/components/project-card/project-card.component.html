@@ -1,5 +1,10 @@
 <article>
-  <p class="quadrant">{{ project().quadrant }}</p>
+  <div class="card-meta">
+    <p class="quadrant">{{ project().quadrant }}</p>
+    <p class="status" [class]="'status ' + project().status">
+      {{ project().statusLabel }}
+    </p>
+  </div>
 
   <h2>{{ project().title }}</h2>
 

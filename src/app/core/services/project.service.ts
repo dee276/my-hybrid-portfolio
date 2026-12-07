@@ -7,69 +7,136 @@ import { Project, ProjectFilter } from '../models/project.model';
 })
 export class ProjectService {
 
-  // 1. État source (privé) : La liste brute de tes projets phares
   private projectsList = signal<Project[]>([
     {
-      id: 'smart-factory-iot',
-      title: 'SmartFactory IoT Gateway',
-      subtitle: 'IoT & Data Pipeline',
-      description: 'Collecte et traitement de signaux physiques simulés en temps réel avec aiguillage vers un stockage NoSQL.',
+      id: 'physics-engineering-hub',
+      title: 'Physics Engineering Hub',
+      subtitle: 'Simulation scientifique & laboratoire virtuel',
+      description:
+        "Une application Angular qui rend les calculs de statique, les diagrammes de corps libre et les rapports de laboratoire transparents et interactifs.",
       problem:
-        "Relier des signaux physiques simulés à une chaîne logicielle capable de les nettoyer, structurer et stocker.",
+        "Transformer des problèmes de mécanique souvent résolus sur papier en outils visuels, vérifiables et réutilisables.",
       outcome:
-        "Un pipeline démontrant le passage du monde matériel vers une donnée exploitable dans une base NoSQL.",
-      quadrant: 'hardware',
-      techStack: ['C++', 'Python', 'MongoDB', 'LabVIEW Logic'],
+        "Une V1 testée avec laboratoires d'équilibre 2D/3D, exports CSV/PNG, solveurs déterministes et déploiement reproductible.",
+      quadrant: 'engineering',
+      status: 'released',
+      statusLabel: 'V1 complétée',
+      techStack: ['Angular 20', 'TypeScript', 'Three.js', 'Docker', 'Terraform'],
       features: [
-        'Acquisition et simulation de signaux physiques (C++)',
-        'Pipeline ETL de nettoyage et structuration (Python)',
-        'Stockage flexible et persistance des données (MongoDB)'
+        'Équilibre 2D et 3D avec résidus de forces et de moments',
+        'Diagrammes, mesures, rapports et exports scientifiques',
+        'Tests automatisés et pipeline GitHub Pages sécurisé',
       ],
-      gitLink: 'https://github.com/DudleyOrestil/smart-factory-iot'
+      gitLink: 'https://github.com/dee276/physics-engineering-hub',
     },
     {
-      id: 'lxtapp-architecture',
-      title: 'LXTApp Architecture Engine',
-      subtitle: 'Logiciel Pur & DevOps Costaud',
-      description: 'Application métier robuste, hautement disponible, conteneurisée et déployée via des automatisations rigoureuses.',
+      id: 'claude-code-java',
+      title: 'AI Coding Agent — CodeCrafters',
+      subtitle: 'Boucle agentique & appels d’outils',
+      description:
+        "Implémentation en Java d'un assistant de programmation piloté par un LLM dans le cadre du défi Build Your Own Claude Code.",
       problem:
-        "Structurer une application métier robuste avec une séparation claire entre logique, données et déploiement.",
+        "Comprendre concrètement comment un agent relie requêtes HTTP, modèle de langage, outils et boucle d'exécution.",
       outcome:
-        "Une architecture logicielle orientée maintenabilité, conteneurisation et automatisation CI/CD.",
+        "Un agent minimal construit par étapes avec API compatible OpenAI et exécution d'outils typés.",
       quadrant: 'software',
-      techStack: ['C#', 'SQL', 'Docker', 'GitLab CI/CD'],
+      status: 'active',
+      statusLabel: 'En développement',
+      techStack: ['Java', 'Maven', 'REST', 'LLM APIs', 'Tool calling'],
       features: [
-        'Architecture logicielle multiniveaux (C#)',
-        'Gestion et requêtage de base de données relationnelle (SQL)',
-        'Conteneurisation d\'environnement et pipeline d\'automatisation (.gitlab-ci.yml)'
+        'Requêtes vers une API de modèle de langage',
+        'Définition et exécution d’outils',
+        'Progression validée par les tests CodeCrafters',
       ],
-      gitLink: 'https://github.com/DudleyOrestil/lxtapp-engine'
+      gitLink: 'https://github.com/dee276/codecrafters-claude-code',
     },
     {
-      id: 'market-intelligence-scraper',
-      title: 'Market Intelligence Automated Scraper',
-      subtitle: 'Data Engineering & IA',
-      description: 'Extraction automatisée de données du web à grande échelle combinée à de l\'analyse intelligente par modèle de langage.',
+      id: 'fleet-pulse',
+      title: 'FleetPulse',
+      subtitle: 'Application métier & analytique',
+      description:
+        "Plateforme web de gestion de flotte avec modèle relationnel, API JSON et indicateurs opérationnels.",
       problem:
-        "Extraire et organiser des données web hétérogènes pour soutenir une analyse de marché plus rapide.",
+        "Réunir gestion de véhicules, trajets et métriques dans une démonstration compacte de bout en bout.",
       outcome:
-        "Un flux de données combinant scraping, nettoyage, exploration et classification assistée par IA.",
-      quadrant: 'data',
-      techStack: ['Python', 'Jupyter Labs', 'GenAI API', 'SQL'],
+        "Une application Flask structurée avec ORM, endpoints REST et visualisations Chart.js.",
+      quadrant: 'data-ai',
+      status: 'released',
+      statusLabel: 'Démonstrateur complété',
+      techStack: ['Python', 'Flask', 'SQLAlchemy', 'SQLite', 'Chart.js'],
       features: [
-        'Scripts de web scraping automatisés et robustes (Python)',
-        'Exploration et feature engineering sous Jupyter Labs',
-        'Intégration d\'API d\'IA générative pour le tri et la classification automatique'
+        'Modèle Vehicle–Trip et persistance relationnelle',
+        'API JSON et interface dynamique',
+        'Calcul et visualisation de métriques de flotte',
       ],
-      gitLink: 'https://github.com/DudleyOrestil/market-scraper'
-    }
+      gitLink: 'https://github.com/dee276/fleetPulse',
+    },
+    {
+      id: 'retail-analytics',
+      title: 'Retail Analytics Platform',
+      subtitle: 'Data engineering & décision',
+      description:
+        "Projet évolutif d'analyse de données de commerce de détail avec tableau de bord et environnement reproductible.",
+      problem:
+        "Passer de données publiques et transactionnelles à des indicateurs fiables pour la décision.",
+      outcome:
+        "Une fondation testée combinant Dash, MySQL, Poetry, Docker Compose et contrôles CI.",
+      quadrant: 'data-ai',
+      status: 'active',
+      statusLabel: 'En développement',
+      techStack: ['Python', 'Dash', 'MySQL', 'Docker', 'GitHub Actions'],
+      features: [
+        'Collecte, transformation et validation de données',
+        'Qualité automatisée avec Ruff et pytest',
+        'Architecture prête pour le déploiement',
+      ],
+      gitLink: 'https://github.com/dee276/data_analytics_project',
+    },
+    {
+      id: 'vaadin-devops',
+      title: 'Vaadin DevOps Learning',
+      subtitle: 'Java, livraison et observabilité',
+      description:
+        "Application-laboratoire pour apprendre un flux DevOps complet à partir d'un service Java simple.",
+      problem:
+        "Étudier chaque couche de livraison logicielle sans masquer les mécanismes derrière une plateforme prête à l'emploi.",
+      outcome:
+        "Une base Spring Boot/Vaadin testée, versionnée et destinée à évoluer vers conteneurs, CI/CD et exploitation.",
+      quadrant: 'cloud-devops',
+      status: 'learning',
+      statusLabel: 'Parcours actif',
+      techStack: ['Java 25', 'Spring Boot', 'Vaadin', 'Maven', 'Docker'],
+      features: [
+        'Application et tests Maven reproductibles',
+        'Progression DevOps découpée en jalons',
+        'CI/CD, conteneurisation et SRE planifiés',
+      ],
+      gitLink: 'https://github.com/dee276/vaadin-devops-learning',
+    },
+    {
+      id: 'industrial-automation',
+      title: 'Cellule automatisée Festo',
+      subtitle: 'PLC, GRAFCET & interface opérateur',
+      description:
+        "Commande d'une table rotative à six stations avec séquences de production, suivi des pièces et modes d'exploitation.",
+      problem:
+        "Coordonner chargement, perçage, vérification et éjection tout en conservant l'état de chaque pièce.",
+      outcome:
+        "Une logique ControlLogix structurée avec GRAFCET multi-graphes, registres de suivi et écrans PanelView.",
+      quadrant: 'automation',
+      status: 'released',
+      statusLabel: 'Laboratoire complété',
+      techStack: ['Studio 5000', 'ControlLogix', 'Ladder', 'GRAFCET', 'PanelView'],
+      features: [
+        'Séquençage d’une cellule à six stations',
+        'Suivi des pièces et gestion des rejets',
+        'IHM de production, maintenance et paramètres',
+      ],
+    },
   ]);
 
-  // 2. État du filtre (public) : 'all' ou un quadrant spécifique ('data', 'software', etc.)
   readonly selectedFilter = signal<ProjectFilter>('all');
 
-  // 3. État dérivé (synchrone et ultra-performant) : Projets filtrés automatiquement
-  // En mode Zoneless, ce 'computed' recalculera la liste dès que 'selectedFilter' changera.
   readonly filteredProjects = computed(() => {
     const filter = this.selectedFilter();
     const allProjects = this.projectsList();
@@ -81,12 +148,6 @@ export class ProjectService {
     return allProjects.filter(project => project.quadrant === filter);
   });
 
-  constructor() {}
-
-  /**
-   * Met à jour le filtre actif
-   * @param filter Le nom du quadrant ou 'all'
-   */
   updateFilter(filter: ProjectFilter): void {
     this.selectedFilter.set(filter);
   }
