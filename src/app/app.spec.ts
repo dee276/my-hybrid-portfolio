@@ -40,12 +40,19 @@ describe('App', () => {
     expect(compiled.querySelector('.skip-link')?.getAttribute('href')).toBe('#main-content');
     const main = compiled.querySelector('main#main-content') as HTMLElement;
     expect(main.getAttribute('tabindex')).toBe('-1');
+    const focusSpy = spyOn(main, 'focus').and.callThrough();
     (compiled.querySelector('.skip-link') as HTMLAnchorElement).click();
     expect(document.activeElement).toBe(main);
+
+    await router.navigateByUrl('/fr');
+    await new Promise((resolve) => setTimeout(resolve));
+    focusSpy.calls.reset();
 
     await router.navigateByUrl('/fr/about');
     await new Promise((resolve) => setTimeout(resolve));
     expect(document.activeElement).toBe(compiled.querySelector('main#main-content'));
+    expect(focusSpy).toHaveBeenCalled();
+    expect(focusSpy.calls.mostRecent().args.length).toBe(0);
 
     await router.navigateByUrl('/en');
     fixture.detectChanges();

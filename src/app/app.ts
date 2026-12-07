@@ -33,7 +33,7 @@ export class App {
           }
 
           window.setTimeout(() => {
-            this.document.getElementById('main-content')?.focus({ preventScroll: true });
+            this.document.getElementById('main-content')?.focus();
           });
         });
     }

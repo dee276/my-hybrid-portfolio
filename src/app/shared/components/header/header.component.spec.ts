@@ -40,18 +40,24 @@ describe('HeaderComponent', () => {
   });
 
   it('renders all English navigation links after switching language', async () => {
-    await TestBed.inject(Router).navigateByUrl('/en');
+    await TestBed.inject(Router).navigateByUrl('/en/portfolio');
+    await fixture.whenStable();
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
 
     expect(Array.from(compiled.querySelectorAll('nav a')).map((link) => link.getAttribute('href'))).toEqual(['/en', '/en/about', '/en/skills', '/en/portfolio', '/en/author']);
+    const activeLinks = Array.from(compiled.querySelectorAll('nav a[aria-current="page"]'));
+    expect(activeLinks.length).toBe(1);
+    expect(activeLinks[0].getAttribute('href')).toBe('/en/portfolio');
   });
 
   it('renders an English theme button that toggles its accessible state', async () => {
     await TestBed.inject(Router).navigateByUrl('/en');
     fixture.detectChanges();
     const button = fixture.nativeElement.querySelector('.theme-toggle') as HTMLButtonElement;
+    const languageGroup = fixture.nativeElement.querySelector('.language-switcher');
 
+    expect(languageGroup?.getAttribute('aria-label')).toBe('Language');
     expect(button.textContent).toContain('Dark theme');
     expect(button.getAttribute('aria-label')).toBe('Activate dark theme');
     expect(button.getAttribute('aria-pressed')).toBe('false');
