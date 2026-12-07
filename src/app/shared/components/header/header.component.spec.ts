@@ -23,4 +23,13 @@ describe('HeaderComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('renders localized navigation and an accessible language switcher', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    const links = Array.from(compiled.querySelectorAll('nav a'));
+
+    expect(links.map((link) => link.getAttribute('href'))).toEqual(['/fr', '/fr/about', '/fr/skills', '/fr/portfolio', '/fr/author']);
+    expect(compiled.querySelector('[role="group"]')?.getAttribute('aria-label')).toBe('Language / Langue');
+    expect(compiled.querySelectorAll('.language-switcher button').length).toBe(2);
+  });
 });

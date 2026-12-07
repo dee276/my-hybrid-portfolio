@@ -1,6 +1,6 @@
 <article>
   <div class="card-meta">
-    <p class="quadrant">{{ project().quadrant }}</p>
+    <p class="quadrant">{{ project().quadrantLabel }}</p>
     <p class="status" [class]="'status ' + project().status">
       {{ project().statusLabel }}
     </p>
@@ -14,18 +14,18 @@
 
   <div class="insights">
     <div>
-      <h3>Problème</h3>
+      <h3>{{ content.content().author.cardLabels.problem }}</h3>
       <p>{{ project().problem }}</p>
     </div>
 
     <div>
-      <h3>Résultat</h3>
+      <h3>{{ content.content().author.cardLabels.outcome }}</h3>
       <p>{{ project().outcome }}</p>
     </div>
   </div>
 
   <div class="section">
-    <h3>Technologies</h3>
+    <h3>{{ content.content().author.cardLabels.technologies }}</h3>
 
     <ul class="tech-list">
       @for (tech of project().techStack; track tech) {
@@ -35,7 +35,7 @@
   </div>
 
   <div class="section">
-    <h3>Points clés</h3>
+    <h3>{{ content.content().author.cardLabels.highlights }}</h3>
 
     <ul class="feature-list">
       @for (feature of project().features; track feature) {
@@ -45,7 +45,7 @@
   </div>
     @if (project().gitLink) {
     <a class="project-link" [href]="project().gitLink" target="_blank" rel="noopener">
-      Voir le dépôt
+      {{ content.content().author.cardLabels.repository }}
     </a>
   }
 </article>

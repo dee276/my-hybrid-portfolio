@@ -1,26 +1,22 @@
 <section class="hero">
-  <p class="eyebrow">Dudley Orestil · Montréal</p>
+  <p class="eyebrow">{{ content.content().home.eyebrow }}</p>
 
-  <h1>Relier l’automatisation, le logiciel et les systèmes intelligents.</h1>
+  <h1>{{ content.content().home.title }}</h1>
 
-  <p class="intro">
-    Technologue en génie physique et étudiant en génie de la production
-    automatisée, je conçois des projets qui vont du PLC à l’application web,
-    de la simulation scientifique au cloud-native.
-  </p>
+  <p class="intro">{{ content.content().home.intro }}</p>
 
   <div class="actions">
-    <a routerLink="/portfolio">Voir les projets</a>
-    <a routerLink="/author" class="secondary">Voir les publications</a>
+    <a [routerLink]="content.localizedPath('portfolio')">{{ content.content().home.projectsLink }}</a>
+    <a [routerLink]="content.localizedPath('author')" class="secondary">{{ content.content().home.authorLink }}</a>
   </div>
 </section>
 
-<section class="highlights" aria-label="Sections principales">
-  @for (highlight of highlights; track highlight.title) {
+<section class="highlights" [attr.aria-label]="content.content().home.highlightsLabel">
+  @for (highlight of content.content().home.highlights; track highlight.title) {
     <article>
       <h2>{{ highlight.title }}</h2>
       <p>{{ highlight.description }}</p>
-      <a [routerLink]="highlight.link">{{ highlight.linkLabel }}</a>
+      <a [routerLink]="content.localizedPath(highlight.page)">{{ highlight.linkLabel }}</a>
     </article>
   }
 </section>

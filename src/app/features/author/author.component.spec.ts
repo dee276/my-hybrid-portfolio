@@ -1,5 +1,6 @@
 import { provideZonelessChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 
 import { AuthorComponent } from './author.component';
 
@@ -9,7 +10,7 @@ describe('AuthorComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [AuthorComponent],
-      providers: [provideZonelessChangeDetection()],
+      providers: [provideZonelessChangeDetection(), provideRouter([])],
     }).compileComponents();
 
     fixture = TestBed.createComponent(AuthorComponent);

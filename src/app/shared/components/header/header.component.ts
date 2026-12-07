@@ -1,5 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { ContentService } from '../../../core/services/content.service';
+import { LanguageService } from '../../../core/services/language.service';
 
 @Component({
   selector: 'app-header',
@@ -7,4 +9,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss',
 })
-export class HeaderComponent {}
+export class HeaderComponent {
+  protected readonly content = inject(ContentService);
+  protected readonly languageService = inject(LanguageService);
+}

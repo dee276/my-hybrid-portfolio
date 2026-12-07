@@ -1,41 +1,25 @@
 <section class="skills">
-  <p class="eyebrow">Matrice de compétences</p>
+  <p class="eyebrow">{{ content.content().skills.eyebrow }}</p>
+  <h1>{{ content.content().skills.title }}</h1>
 
-  <h1>Compétences actuelles et domaines en construction.</h1>
-
-  <div class="legend" aria-label="Niveaux de compétence">
-    <span><i class="practiced"></i> Pratiqué et démontré</span>
-    <span><i class="developing"></i> En développement actif</span>
-    <span><i class="objective"></i> Objectif professionnel</span>
+  <div class="legend" [attr.aria-label]="content.content().skills.legendLabel">
+    <span><i class="practiced"></i> {{ content.content().skills.levels.practiced }}</span>
+    <span><i class="developing"></i> {{ content.content().skills.levels.developing }}</span>
+    <span><i class="objective"></i> {{ content.content().skills.levels.objective }}</span>
   </div>
 
   <div class="matrix">
-    @for (skillGroup of skillGroups; track skillGroup.id) {
-      <button
-        type="button"
-        [class.active]="selectedGroupId() === skillGroup.id"
-        (click)="selectGroup(skillGroup.id)"
-      >
-        <span class="label">{{ skillGroup.label }}</span>
-        <span class="title">{{ skillGroup.title }}</span>
+    @for (skillGroup of content.content().skills.groups; track skillGroup.id) {
+      <button type="button" [class.active]="selectedGroupId() === skillGroup.id" (click)="selectGroup(skillGroup.id)">
+        <span class="label">{{ skillGroup.label }}</span><span class="title">{{ skillGroup.title }}</span>
       </button>
     }
   </div>
 
   @if (selectedGroup(); as group) {
     <article class="details">
-      <p class="label">{{ group.label }}</p>
-      <h2>{{ group.title }}</h2>
-      <p>{{ group.description }}</p>
-
-      <ul>
-        @for (skill of group.skills; track skill.name) {
-          <li>
-            <span>{{ skill.name }}</span>
-            <small>{{ skill.level }}</small>
-          </li>
-        }
-      </ul>
+      <p class="label">{{ group.label }}</p><h2>{{ group.title }}</h2><p>{{ group.description }}</p>
+      <ul>@for (skill of group.skills; track skill.name) { <li><span>{{ skill.name }}</span><small>{{ content.content().skills.levels[skill.level] }}</small></li> }</ul>
     </article>
   }
 </section>

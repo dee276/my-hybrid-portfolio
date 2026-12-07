@@ -42,3 +42,27 @@ nav a:hover,
 nav a.active {
   color: var(--color-text);
 }
+
+.language-switcher {
+  display: flex;
+  gap: 4px;
+  margin-left: 8px;
+}
+
+.language-switcher button {
+  padding: 5px 8px;
+  color: var(--color-text-muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.language-switcher button.active,
+.language-switcher button:focus-visible {
+  color: var(--color-text);
+  border-color: var(--color-border-strong);
+}

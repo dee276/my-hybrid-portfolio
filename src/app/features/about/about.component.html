@@ -1,51 +1,25 @@
 <section class="about">
-  <p class="eyebrow">Parcours</p>
-
-  <h1>Un parcours construit du signal physique jusqu’au système déployé.</h1>
+  <p class="eyebrow">{{ content.content().about.eyebrow }}</p>
+  <h1>{{ content.content().about.title }}</h1>
 
   <div class="intro">
-    <p>
-      Mon parcours part du monde matériel : électronique, instrumentation,
-      signaux physiques et systèmes de mesure. Cette base m'a appris à penser
-      avec des contraintes concrètes.
-    </p>
-
-    <p>
-      À cette fondation se sont ajoutés le développement logiciel, la donnée,
-      le cloud et, aujourd'hui, le génie de la production automatisée à l'ÉTS.
-    </p>
+    @for (paragraph of content.content().about.introduction; track paragraph) { <p>{{ paragraph }}</p> }
   </div>
 
   <div class="timeline">
-    @for (item of timeline; track item.period) {
-      <article>
-        <p class="period">{{ item.period }}</p>
-        <h2>{{ item.title }}</h2>
-        <p>{{ item.description }}</p>
-      </article>
+    @for (item of content.content().about.timeline; track item.period) {
+      <article><p class="period">{{ item.period }}</p><h2>{{ item.title }}</h2><p>{{ item.description }}</p></article>
     }
   </div>
 
-    <div class="bridge">
-    <p>
-      Ce parcours me permet d'aborder un problème technique à plusieurs niveaux :
-      comprendre la machine, formaliser son comportement, structurer la solution
-      logicielle puis la tester, la livrer et exploiter ses données.
-    </p>
+  <div class="bridge"><p>{{ content.content().about.bridge }}</p></div>
+
+  <div class="focus">
+    @for (area of content.content().about.focusAreas; track area.title) { <article><h2>{{ area.title }}</h2><p>{{ area.description }}</p></article> }
   </div>
 
-    <div class="focus">
-    @for (area of focusAreas; track area.title) {
-      <article>
-        <h2>{{ area.title }}</h2>
-        <p>{{ area.description }}</p>
-      </article>
-    }
+  <div class="next-step">
+    <p>{{ content.content().about.nextStep }}</p>
+    <a [routerLink]="content.localizedPath('portfolio')">{{ content.content().about.nextStepLink }}</a>
   </div>
-
-    <div class="next-step">
-    <p>La meilleure façon de voir ce profil en action : regarder les projets.</p>
-    <a routerLink="/portfolio">Voir les projets</a>
-  </div>
-
 </section>

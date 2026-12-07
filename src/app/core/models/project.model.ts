@@ -17,6 +17,7 @@ export interface Project {
   problem: string;
   outcome: string;
   quadrant: ProjectQuadrant;
+  quadrantLabel: string;
   status: ProjectStatus;
   statusLabel: string;
   techStack: string[];

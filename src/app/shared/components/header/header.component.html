@@ -1,21 +1,16 @@
 <header>
-  <a routerLink="/" class="brand">Dudley Orestil</a>
+  <a [routerLink]="content.localizedPath('home')" class="brand">Dudley Orestil</a>
 
-  <nav aria-label="Navigation principale">
-    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-      Accueil
-    </a>
-    <a routerLink="/about" routerLinkActive="active">
-      Parcours
-    </a>
-    <a routerLink="/skills" routerLinkActive="active">
-      Compétences
-    </a>
-    <a routerLink="/portfolio" routerLinkActive="active">
-      Projets
-    </a>
-    <a routerLink="/author" routerLinkActive="active">
-      Auteur
-    </a>
+  <nav [attr.aria-label]="content.content().navigation.ariaLabel">
+    <a [routerLink]="content.localizedPath('home')" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">{{ content.content().navigation.home }}</a>
+    <a [routerLink]="content.localizedPath('about')" routerLinkActive="active">{{ content.content().navigation.about }}</a>
+    <a [routerLink]="content.localizedPath('skills')" routerLinkActive="active">{{ content.content().navigation.skills }}</a>
+    <a [routerLink]="content.localizedPath('portfolio')" routerLinkActive="active">{{ content.content().navigation.portfolio }}</a>
+    <a [routerLink]="content.localizedPath('author')" routerLinkActive="active">{{ content.content().navigation.author }}</a>
   </nav>
+
+  <div class="language-switcher" role="group" aria-label="Language / Langue">
+    <button type="button" [class.active]="languageService.language() === 'fr'" [attr.aria-pressed]="languageService.language() === 'fr'" (click)="languageService.switchTo('fr')">FR</button>
+    <button type="button" [class.active]="languageService.language() === 'en'" [attr.aria-pressed]="languageService.language() === 'en'" (click)="languageService.switchTo('en')">EN</button>
+  </div>
 </header>
