@@ -43,6 +43,7 @@ export const CONTENT: Record<Language, SiteContent> = {
     },
     pageTitles: { home: 'Dudley Orestil | Portfolio', about: 'Parcours | Dudley Orestil', skills: 'Compétences | Dudley Orestil', portfolio: 'Projets | Dudley Orestil', author: 'Auteur technique | Dudley Orestil' },
     metaDescription: 'Portfolio de Dudley Orestil : automatisation industrielle, logiciel, simulation scientifique, data, IA et cloud-native.',
+    theme: { groupLabel: 'Thème', light: 'Thème clair', dark: 'Thème sombre', activateLight: 'Activer le thème clair', activateDark: 'Activer le thème sombre' },
   },
   en: {
     navigation: { home: 'Home', about: 'Background', skills: 'Skills', portfolio: 'Projects', author: 'Author', ariaLabel: 'Main navigation' },
@@ -63,5 +64,6 @@ export const CONTENT: Record<Language, SiteContent> = {
     },
     pageTitles: { home: 'Dudley Orestil | Portfolio', about: 'Background | Dudley Orestil', skills: 'Skills | Dudley Orestil', portfolio: 'Projects | Dudley Orestil', author: 'Technical author | Dudley Orestil' },
     metaDescription: 'Dudley Orestil’s portfolio: industrial automation, software, scientific simulation, data, AI and cloud-native systems.',
+    theme: { groupLabel: 'Theme', light: 'Light theme', dark: 'Dark theme', activateLight: 'Activate light theme', activateDark: 'Activate dark theme' },
   },
 };

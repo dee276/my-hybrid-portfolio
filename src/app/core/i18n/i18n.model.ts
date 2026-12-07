@@ -1,6 +1,7 @@
 import { Project } from '../models/project.model';
 
 export type Language = 'fr' | 'en';
+export type Theme = 'light' | 'dark';
 export type LocalizedPage = 'home' | 'about' | 'skills' | 'portfolio' | 'author';
 
 export interface NavigationContent {
@@ -83,6 +84,7 @@ export interface SiteContent {
   author: AuthorContent;
   pageTitles: Record<LocalizedPage, string>;
   metaDescription: string;
+  theme: { groupLabel: string; light: string; dark: string; activateLight: string; activateDark: string };
 }
 
 export type LocalizedProject = Project & { quadrantLabel: string };

@@ -9,8 +9,21 @@
     <a [routerLink]="content.localizedPath('author')" routerLinkActive="active">{{ content.content().navigation.author }}</a>
   </nav>
 
+  <div class="header-controls">
   <div class="language-switcher" role="group" aria-label="Language / Langue">
     <button type="button" [class.active]="languageService.language() === 'fr'" [attr.aria-pressed]="languageService.language() === 'fr'" (click)="languageService.switchTo('fr')">FR</button>
     <button type="button" [class.active]="languageService.language() === 'en'" [attr.aria-pressed]="languageService.language() === 'en'" (click)="languageService.switchTo('en')">EN</button>
+  </div>
+  <button
+    type="button"
+    class="theme-toggle"
+    [attr.aria-label]="themeService.theme() === 'dark' ? content.content().theme.activateLight : content.content().theme.activateDark"
+    [attr.title]="themeService.theme() === 'dark' ? content.content().theme.activateLight : content.content().theme.activateDark"
+    [attr.aria-pressed]="themeService.theme() === 'dark'"
+    (click)="themeService.toggleTheme()"
+  >
+    <span aria-hidden="true">{{ themeService.theme() === 'dark' ? '☀' : '☾' }}</span>
+    {{ themeService.theme() === 'dark' ? content.content().theme.light : content.content().theme.dark }}
+  </button>
   </div>
 </header>

@@ -33,6 +33,8 @@ describe('HeaderComponent', () => {
     expect(links.map((link) => link.getAttribute('href'))).toEqual(['/fr', '/fr/about', '/fr/skills', '/fr/portfolio', '/fr/author']);
     expect(compiled.querySelector('[role="group"]')?.getAttribute('aria-label')).toBe('Language / Langue');
     expect(compiled.querySelectorAll('.language-switcher button').length).toBe(2);
+    expect(compiled.querySelector('.theme-toggle')?.getAttribute('aria-label')).toBe('Activer le thème sombre');
+    expect(compiled.querySelector('.theme-toggle')?.getAttribute('aria-pressed')).toBe('false');
   });
 
   it('renders all English navigation links after switching language', async () => {
