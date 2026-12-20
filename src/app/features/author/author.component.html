@@ -1,0 +1,27 @@
+<section class="author">
+  <p class="eyebrow">{{ content.content().author.eyebrow }}</p>
+  <h1>{{ content.content().author.title }}</h1>
+  <p class="intro">{{ content.content().author.intro }}</p>
+
+  <div class="principles" [attr.aria-label]="content.content().author.principlesLabel">
+    @for (principle of content.content().author.principles; track principle.title; let i = $index) {
+      <article><span>0{{ i + 1 }}</span><h2>{{ principle.title }}</h2><p>{{ principle.description }}</p></article>
+    }
+  </div>
+
+  <div class="publications">
+    <article class="publication">
+      <div class="book-cover" aria-hidden="true"><p>{{ content.content().author.manual.coverLabel }}</p><strong>GRAFCET<br />& GEMMA</strong><span>Dudley Orestil</span></div>
+      <div class="book-details">
+        <div class="meta"><span>{{ content.content().author.manual.status }}</span><span>{{ content.content().author.manual.date }}</span><span>{{ content.content().author.manual.pages }} pages</span></div>
+        <h2>{{ content.content().author.manual.title }}</h2>
+        <p class="subtitle">{{ content.content().author.manual.subtitle }}</p>
+        <p>{{ content.content().author.manual.description }}</p>
+        <p class="audience"><strong>{{ content.content().author.manual.audienceLabel }}</strong> {{ content.content().author.manual.audience }}</p>
+        <ul>@for (topic of content.content().author.manual.topics; track topic) { <li>{{ topic }}</li> }</ul>
+      </div>
+    </article>
+  </div>
+
+  <aside><strong>{{ content.content().author.collectionTitle }}</strong><p>{{ content.content().author.collectionDescription }}</p></aside>
+</section>

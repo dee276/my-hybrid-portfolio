@@ -1,93 +1,38 @@
-// src/app/core/services/project.service.ts
-import { Injectable, signal, computed } from '@angular/core';
-import { Project, ProjectFilter } from '../models/project.model';
+import { computed, inject, Injectable, signal } from '@angular/core';
 
-@Injectable({
-  providedIn: 'root'
-})
+import { LocalizedProject } from '../i18n/i18n.model';
+import { ProjectFilter } from '../models/project.model';
+import { LanguageService } from './language.service';
+
+@Injectable({ providedIn: 'root' })
 export class ProjectService {
+  private readonly languageService = inject(LanguageService);
 
-  // 1. État source (privé) : La liste brute de tes projets phares
-  private projectsList = signal<Project[]>([
-    {
-      id: 'smart-factory-iot',
-      title: 'SmartFactory IoT Gateway',
-      subtitle: 'IoT & Data Pipeline',
-      description: 'Collecte et traitement de signaux physiques simulés en temps réel avec aiguillage vers un stockage NoSQL.',
-      problem:
-        "Relier des signaux physiques simulés à une chaîne logicielle capable de les nettoyer, structurer et stocker.",
-      outcome:
-        "Un pipeline démontrant le passage du monde matériel vers une donnée exploitable dans une base NoSQL.",
-      quadrant: 'hardware',
-      techStack: ['C++', 'Python', 'MongoDB', 'LabVIEW Logic'],
-      features: [
-        'Acquisition et simulation de signaux physiques (C++)',
-        'Pipeline ETL de nettoyage et structuration (Python)',
-        'Stockage flexible et persistance des données (MongoDB)'
-      ],
-      gitLink: 'https://github.com/DudleyOrestil/smart-factory-iot'
-    },
-    {
-      id: 'lxtapp-architecture',
-      title: 'LXTApp Architecture Engine',
-      subtitle: 'Logiciel Pur & DevOps Costaud',
-      description: 'Application métier robuste, hautement disponible, conteneurisée et déployée via des automatisations rigoureuses.',
-      problem:
-        "Structurer une application métier robuste avec une séparation claire entre logique, données et déploiement.",
-      outcome:
-        "Une architecture logicielle orientée maintenabilité, conteneurisation et automatisation CI/CD.",
-      quadrant: 'software',
-      techStack: ['C#', 'SQL', 'Docker', 'GitLab CI/CD'],
-      features: [
-        'Architecture logicielle multiniveaux (C#)',
-        'Gestion et requêtage de base de données relationnelle (SQL)',
-        'Conteneurisation d\'environnement et pipeline d\'automatisation (.gitlab-ci.yml)'
-      ],
-      gitLink: 'https://github.com/DudleyOrestil/lxtapp-engine'
-    },
-    {
-      id: 'market-intelligence-scraper',
-      title: 'Market Intelligence Automated Scraper',
-      subtitle: 'Data Engineering & IA',
-      description: 'Extraction automatisée de données du web à grande échelle combinée à de l\'analyse intelligente par modèle de langage.',
-      problem:
-        "Extraire et organiser des données web hétérogènes pour soutenir une analyse de marché plus rapide.",
-      outcome:
-        "Un flux de données combinant scraping, nettoyage, exploration et classification assistée par IA.",
-      quadrant: 'data',
-      techStack: ['Python', 'Jupyter Labs', 'GenAI API', 'SQL'],
-      features: [
-        'Scripts de web scraping automatisés et robustes (Python)',
-        'Exploration et feature engineering sous Jupyter Labs',
-        'Intégration d\'API d\'IA générative pour le tri et la classification automatique'
-      ],
-      gitLink: 'https://github.com/DudleyOrestil/market-scraper'
-    }
-  ]);
+  private readonly projectsByLanguage: Record<'fr' | 'en', LocalizedProject[]> = {
+    fr: [
+      { id: 'physics-engineering-hub', title: 'Physics Engineering Hub', subtitle: 'Simulation scientifique & laboratoire virtuel', description: "Une application Angular qui rend les calculs de statique, les diagrammes de corps libre et les rapports de laboratoire transparents et interactifs.", problem: 'Transformer des problèmes de mécanique souvent résolus sur papier en outils visuels, vérifiables et réutilisables.', outcome: "Une V1 documentée avec laboratoires d'équilibre 2D/3D, exports CSV/PNG et solveurs déterministes ; Docker et Terraform servent à la validation locale.", quadrant: 'engineering', quadrantLabel: 'Ingénierie', status: 'released', statusLabel: 'V1 documentée', techStack: ['Angular 20', 'TypeScript', 'Three.js', 'Docker', 'Terraform'], features: ['Équilibre 2D et 3D avec résidus de forces et de moments', 'Diagrammes, mesures, rapports et exports scientifiques', 'Tests automatisés et pipeline GitHub Pages sécurisé'], gitLink: 'https://github.com/dee276/physics-engineering-hub' },
+      { id: 'claude-code-java', title: 'AI Coding Agent — CodeCrafters', subtitle: 'Boucle agentique & appels d’outils', description: "Implémentation en Java d'un assistant de programmation piloté par un LLM dans le cadre du défi Build Your Own Claude Code.", problem: "Comprendre concrètement comment un agent relie requêtes HTTP, modèle de langage, outils et boucle d'exécution.", outcome: "Un point de départ Java pour le défi CodeCrafters, construit par étapes autour des appels REST et du tool calling.", quadrant: 'software', quadrantLabel: 'Software', status: 'active', statusLabel: 'En développement', techStack: ['Java', 'Maven', 'REST', 'LLM APIs', 'Tool calling'], features: ['Requêtes vers une API de modèle de langage', 'Définition et exécution d’outils', 'Progression suivie avec les étapes du défi CodeCrafters'], gitLink: 'https://github.com/dee276/codecrafters-claude-code' },
+      { id: 'fleet-pulse', title: 'FleetPulse', subtitle: 'Application métier & analytique', description: 'Plateforme web de gestion de flotte avec modèle relationnel, API JSON et indicateurs opérationnels.', problem: 'Réunir gestion de véhicules, trajets et métriques dans une démonstration compacte de bout en bout.', outcome: 'Une application Flask structurée avec ORM, endpoints REST et visualisations Chart.js.', quadrant: 'data-ai', quadrantLabel: 'Data & IA', status: 'released', statusLabel: 'Démonstrateur dans le dépôt', techStack: ['Python', 'Flask', 'SQLAlchemy', 'SQLite', 'Chart.js'], features: ['Modèle Vehicle–Trip et persistance relationnelle', 'API JSON et interface dynamique', 'Calcul et visualisation de métriques de flotte'], gitLink: 'https://github.com/dee276/fleetPulse' },
+      { id: 'retail-analytics', title: 'Retail Analytics Platform', subtitle: 'Data engineering & décision', description: "Projet évolutif d'analyse de données de commerce de détail avec tableau de bord et environnement reproductible.", problem: 'Passer de données publiques et transactionnelles à des indicateurs fiables pour la décision.', outcome: 'Une base de travail avec Dash, MySQL, Poetry, Docker Compose et contrôles CI ; Render reste une cible prévue.', quadrant: 'data-ai', quadrantLabel: 'Data & IA', status: 'active', statusLabel: 'En développement', techStack: ['Python', 'Dash', 'MySQL', 'Docker', 'GitHub Actions'], features: ['Collecte, transformation et validation de données', 'Qualité automatisée avec Ruff et pytest', 'Déploiement Render envisagé après stabilisation'], gitLink: 'https://github.com/dee276/data_analytics_project' },
+      { id: 'vaadin-devops', title: 'Vaadin DevOps Learning', subtitle: 'Java, livraison et observabilité', description: "Application-laboratoire pour apprendre un flux DevOps complet à partir d'un service Java simple.", problem: "Étudier chaque couche de livraison logicielle sans masquer les mécanismes derrière une plateforme prête à l'emploi.", outcome: "Une application Spring Boot/Vaadin minimale correspondant à l'étape 1 du parcours d'apprentissage.", quadrant: 'cloud-devops', quadrantLabel: 'Cloud & DevOps', status: 'learning', statusLabel: 'Parcours actif', techStack: ['Java 25', 'Spring Boot', 'Vaadin', 'Maven', 'Docker'], features: ['Application et tests Maven exécutables localement', 'Progression DevOps découpée en étapes', 'Conteneurisation et CI/CD prévus pour les étapes suivantes'], gitLink: 'https://github.com/dee276/vaadin-devops-learning' },
+      { id: 'industrial-automation', title: 'Cellule automatisée Festo', subtitle: 'PLC, GRAFCET & interface opérateur', description: "Commande d'une table rotative à six stations avec séquences de production, suivi des pièces et modes d'exploitation.", problem: "Coordonner chargement, perçage, vérification et éjection tout en conservant l'état de chaque pièce.", outcome: 'Une logique ControlLogix structurée avec GRAFCET multi-graphes, registres de suivi et écrans PanelView.', quadrant: 'automation', quadrantLabel: 'Automatisation', status: 'released', statusLabel: 'Expérience de laboratoire', techStack: ['Studio 5000', 'ControlLogix', 'Ladder', 'GRAFCET', 'PanelView'], features: ['Séquençage d’une cellule à six stations', 'Suivi des pièces et gestion des rejets', 'IHM de production, maintenance et paramètres'] },
+    ],
+    en: [
+      { id: 'physics-engineering-hub', title: 'Physics Engineering Hub', subtitle: 'Scientific simulation & virtual laboratory', description: 'An Angular application that makes statics calculations, free-body diagrams and laboratory reports transparent and interactive.', problem: 'Turning mechanics problems often solved on paper into visual, verifiable and reusable tools.', outcome: 'A documented V1 with 2D/3D equilibrium laboratories, CSV/PNG exports and deterministic solvers; Docker and Terraform support local validation.', quadrant: 'engineering', quadrantLabel: 'Engineering', status: 'released', statusLabel: 'Documented V1', techStack: ['Angular 20', 'TypeScript', 'Three.js', 'Docker', 'Terraform'], features: ['2D and 3D equilibrium with force and moment residuals', 'Diagrams, measurements, reports and scientific exports', 'Automated tests and a secured GitHub Pages pipeline'], gitLink: 'https://github.com/dee276/physics-engineering-hub' },
+      { id: 'claude-code-java', title: 'AI Coding Agent — CodeCrafters', subtitle: 'Agent loop & tool calls', description: 'A Java implementation of an LLM-driven coding assistant built as part of the Build Your Own Claude Code challenge.', problem: 'Understanding how an agent connects HTTP requests, a language model, tools and an execution loop.', outcome: 'A Java starting point for the CodeCrafters challenge, built incrementally around REST calls and tool calling.', quadrant: 'software', quadrantLabel: 'Software', status: 'active', statusLabel: 'In development', techStack: ['Java', 'Maven', 'REST', 'LLM APIs', 'Tool calling'], features: ['Requests to a language model API', 'Tool definition and execution', 'Progress tracked through the CodeCrafters challenge stages'], gitLink: 'https://github.com/dee276/codecrafters-claude-code' },
+      { id: 'fleet-pulse', title: 'FleetPulse', subtitle: 'Business application & analytics', description: 'A fleet management web application with a relational model, JSON API and operational indicators.', problem: 'Bringing vehicle management, trips and metrics together in a compact end-to-end demonstration.', outcome: 'A structured Flask application with an ORM, REST endpoints and Chart.js visualizations.', quadrant: 'data-ai', quadrantLabel: 'Data & AI', status: 'released', statusLabel: 'Repository demonstrator', techStack: ['Python', 'Flask', 'SQLAlchemy', 'SQLite', 'Chart.js'], features: ['Vehicle–Trip model and relational persistence', 'JSON API and dynamic interface', 'Fleet metric calculation and visualization'], gitLink: 'https://github.com/dee276/fleetPulse' },
+      { id: 'retail-analytics', title: 'Retail Analytics Platform', subtitle: 'Data engineering & decision support', description: 'An evolving retail data analysis project with a dashboard and reproducible environment.', problem: 'Turning public and transactional data into reliable decision indicators.', outcome: 'A working foundation with Dash, MySQL, Poetry, Docker Compose and CI checks; Render remains a planned target.', quadrant: 'data-ai', quadrantLabel: 'Data & AI', status: 'active', statusLabel: 'In development', techStack: ['Python', 'Dash', 'MySQL', 'Docker', 'GitHub Actions'], features: ['Data collection, transformation and validation', 'Automated quality checks with Ruff and pytest', 'Render deployment planned after stabilization'], gitLink: 'https://github.com/dee276/data_analytics_project' },
+      { id: 'vaadin-devops', title: 'Vaadin DevOps Learning', subtitle: 'Java, delivery & operations', description: 'A laboratory application for learning a complete DevOps flow from a simple Java service.', problem: 'Studying each software delivery layer without hiding its mechanics behind a ready-made platform.', outcome: 'A minimal Spring Boot/Vaadin application corresponding to step 1 of the learning path.', quadrant: 'cloud-devops', quadrantLabel: 'Cloud & DevOps', status: 'learning', statusLabel: 'Active learning path', techStack: ['Java 25', 'Spring Boot', 'Vaadin', 'Maven', 'Docker'], features: ['Application and Maven tests runnable locally', 'DevOps progress divided into steps', 'Containerization and CI/CD planned for later steps'], gitLink: 'https://github.com/dee276/vaadin-devops-learning' },
+      { id: 'industrial-automation', title: 'Festo automated cell', subtitle: 'PLC, GRAFCET & operator interface', description: 'Control of a six-station rotary table with production sequences, part tracking and operating modes.', problem: 'Coordinating loading, drilling, inspection and ejection while preserving each part’s state.', outcome: 'ControlLogix logic structured with multi-chart GRAFCET, tracking registers and PanelView screens.', quadrant: 'automation', quadrantLabel: 'Automation', status: 'released', statusLabel: 'Laboratory experience', techStack: ['Studio 5000', 'ControlLogix', 'Ladder', 'GRAFCET', 'PanelView'], features: ['Sequencing a six-station cell', 'Part tracking and reject handling', 'Production, maintenance and parameter HMI'] },
+    ],
+  };
 
-  // 2. État du filtre (public) : 'all' ou un quadrant spécifique ('data', 'software', etc.)
   readonly selectedFilter = signal<ProjectFilter>('all');
-
-  // 3. État dérivé (synchrone et ultra-performant) : Projets filtrés automatiquement
-  // En mode Zoneless, ce 'computed' recalculera la liste dès que 'selectedFilter' changera.
+  readonly projects = computed(() => this.projectsByLanguage[this.languageService.language()]);
   readonly filteredProjects = computed(() => {
     const filter = this.selectedFilter();
-    const allProjects = this.projectsList();
-
-    if (filter === 'all') {
-      return allProjects;
-    }
-
-    return allProjects.filter(project => project.quadrant === filter);
+    return filter === 'all' ? this.projects() : this.projects().filter((project) => project.quadrant === filter);
   });
 
-  constructor() {}
-
-  /**
-   * Met à jour le filtre actif
-   * @param filter Le nom du quadrant ou 'all'
-   */
-  updateFilter(filter: ProjectFilter): void {
-    this.selectedFilter.set(filter);
-  }
+  updateFilter(filter: ProjectFilter): void { this.selectedFilter.set(filter); }
 }
